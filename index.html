@@ -108,13 +108,60 @@ dialog::backdrop{background:#102e4059}
 @media(max-width:850px){header{height:auto;min-height:58px;gap:5px}h1{font-size:17px}header svg{width:27px}header button{padding:0 7px;font-size:13px}header button svg{display:none}#track{gap:7px;min-height:62px;height:auto;flex-wrap:wrap;padding-block:6px}#track b{font-size:14px}#track button{font-size:13px;padding:0 7px}#progress{width:90px}main{height:auto;display:flex;flex-direction:column;min-height:0}#space{flex:auto;height:clamp(245px,40dvh,410px)}#plans{min-height:clamp(505px,113vw,740px)}#views{grid-template-rows:repeat(2,minmax(182px,1fr))}#projectPanel{min-height:320px}#plans:has(#projectPanel:not([hidden])){min-height:400px}#actions{gap:4px}.tools{gap:4px}#lesson h2{font-size:16px}#zoom button{font-size:11px}#tip{font-size:13px}#choices .list{grid-template-columns:1fr}}
 @media(max-width:560px){#full,#stamp{display:none}#track b{max-width:32%}#track button{font-size:12px}#track{gap:5px}#progress{font-size:12px;width:78px}nav button{padding:0 12px;font-size:14px}#actions button{font-size:12px}#actions .pill{font-size:12px;padding:5px 7px}#turnTools button{padding:0 6px;font-size:13px}#sliders>div{gap:3px}#sliders label{width:65px}#sliders button{min-width:32px;padding:0}#lesson{flex-wrap:wrap}#lesson #next{margin-left:auto}#plans .tools button{padding:0 6px}#angles{gap:4px}#angles button{padding:0 7px}#readout{font-size:14px}#saveState.error{display:block;position:fixed;bottom:0;background:white;z-index:10}#answers button{min-width:47px}#zoom{flex-direction:row}#space{padding-bottom:38px}#space canvas{height:calc(100% - 38px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
-</style>
+summary{font-size:16px;font-weight:bold;cursor:pointer;padding:11px;background:#edf7f5;border-radius:9px;margin-top:7px}
+#lab{height:auto;min-height:calc(100dvh - 152px);grid-template-columns:1.12fr 1fr;align-items:stretch}
+#lab section{gap:9px;overflow:visible}
+#work{background:radial-gradient(#dce5e8 .8px,transparent 1px) center/19px 19px,white}
+.mission{display:flex;justify-content:space-between;align-items:center;gap:7px;padding:12px 14px;border-radius:12px;background:#e7f7f2}
+.mission h2{font-size:18px;color:#066859;margin-bottom:4px}
+.mission.won{background:#cff5df}
+#next50{flex:none}
+#model{position:relative;flex:1;min-height:255px;max-height:58vh}
+#call50{position:absolute;top:0;right:3px;font-size:13px;color:#32665c;background:#f2f9f8e8;border-radius:8px;padding:4px 8px;pointer-events:none}
+#number50{font-size:14px;color:#006859}
+#lab button{min-height:37px;padding:6px 10px}
+#lab button[aria-pressed=true]{background:#00796d;color:white}
+#lab button.danger[aria-pressed=true]{background:#b03939}
+#cam50,#tools50,#buttons50{justify-content:center}
+#status50,.note50{background:#eef7f7;border-radius:10px;padding:9px 12px;color:#1a555c;line-height:1.55;font-size:14px}
+#status50:empty,#lab .tools:empty{display:none}
+#sideBody{display:flex;flex-direction:column;gap:10px;flex:1}
+#sideBody h3{color:#10675e}
+#sideBody figure{margin:0;min-width:0;text-align:center;font-weight:600;font-size:14px}
+#sideBody img,#sideBody svg,#choices img{width:100%;height:auto;display:block}
+#sideBody .ref{max-height:210px;object-fit:contain}
+#sideBody .pair,#choices .pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#sideBody .trio,#choices .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+#sideBody .pair figure,#sideBody .trio figure{padding:7px;border:1px solid #d0e1df;border-radius:11px}
+#sideBody .big{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:auto 0}
+#sideBody .big figure{border:1px solid #c3dcd9;border-radius:12px;padding:8px}
+#sideBody .big svg{max-height:26vh}
+#sideBody .hot rect{cursor:pointer;touch-action:manipulation}
+#sideBody .hot rect:hover{stroke:#035447;stroke-width:2}
+#sideBody .hot{background:#e9f8f4}
+#sideBody .fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#sideBody label{font-size:14px;font-weight:bold;color:#354e59}
+#lab input:not([type=checkbox]),#lab select{display:block;border:1px solid #b1c9cb;background:white;padding:9px 8px;border-radius:8px;font:inherit;color:#163345;width:100%;min-width:0;margin-top:3px}
+#sideBody label.wide{grid-column:1/-1}
+#sideBody .warn{background:#fff2db;color:#854300}
+#sideBody .line{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+#sideBody input[type=checkbox]{width:18px;height:18px;accent-color:#007d70;vertical-align:middle}
+#sideBody p,#status50{overflow-wrap:anywhere}
+#lab .correct{color:#06745e}
+#lab .panelLink{display:none}
+#print50{display:none}
+@media(max-width:1060px){#lab button{font-size:13px;padding:5px 8px}#labbar{flex-wrap:wrap}#lab section{gap:7px}}
+@media(max-width:850px){#lab #model{min-height:245px;max-height:330px}#lab .panelLink{display:block}#lab{display:flex}#lab .mission{flex-wrap:wrap}#lab section{height:auto}#sideBody .big svg{max-height:32vh}#lab #side50{scroll-margin:8px}#track{justify-content:space-between}}
+@media(max-width:550px){#lab .trio figure{padding:2px}#sideBody .trio figure{padding:3px}#lab #model{min-height:215px}#sideBody .big{gap:4px}#lab button{min-height:39px}#lab #tools50,#lab #cam50{gap:4px}#lab #sideBody .big figure{padding:4px}#lab #cam50 button{padding:4px 6px}#lab .mission h2{font-size:16px}}
+@page{size:A4;margin:0}
+@media print{body>*:not(#print50){display:none!important}#print50{display:block}#print50 img{width:209mm;display:block;break-after:page}#print50 img:last-child{break-after:auto}}
+#lab #status50{display:block;min-height:38px}#lab #status50:empty{background:transparent}#sideBody .pair img{max-height:138px;object-fit:contain}#sideBody .trio svg{max-height:17vh}#sideBody .big svg{max-height:24vh}#lab #model{max-height:48vh}#sideBody h3{font-size:14px}#sideBody{gap:7px}#lab #work{align-self:start;position:sticky;top:4px;min-height:calc(100dvh - 154px)}@media(max-width:850px){#lab #work{position:static;min-height:0;align-self:stretch}}#lab #tools50 select{width:96px;margin:0}#lab .fields>*{min-width:0}#sideBody .pair svg{max-height:156px}#lab #work.formStep #model{max-height:310px}#lab #work.formStep #cam50{display:none}#sideBody .fields label{font-size:13px}#lab #status50:empty{min-height:0}#lab #work:not(.formStep) #status50{min-height:39px}#sideBody .pair figure{font-size:13px}#lab #side50{align-self:start}#sideBody .pair svg{max-height:142px}#lab #side50{min-height:360px}#sideBody .ref{max-height:155px}#work.formStep #buttons50{margin-top:auto}@media(max-width:850px){#lab #side50{align-self:stretch}#lab #work.formStep #model{min-height:130px;max-height:160px}#lab #work.formStep #status50:empty{display:none}}</style>
 
 <header>
 <div class="row"><svg width="38" height="40" viewBox="0 0 40 42"><path fill="#42d4b2" d="M20 1 38 11 20 21 2 11Z"/><path fill="#009887" d="M1 13 19 23V42L1 32Z"/><path fill="#005e5c" d="M39 13 21 23V42L39 32Z"/></svg><h1>쌓기나무 실험실</h1></div>
 <div class="row"><small id="saveState"></small><button id="switch">자유 만들기</button><button id="help">사용법</button><button id="full">전체 화면</button></div></header>
-<div id="track" class="row"><button id="menu" data-i="blocks">전체 단계</button><b id="topic"></b><div id="progress"><span id="summary"></span><progress id="bar" max="26"></progress></div><button id="again">이 단계 처음부터</button></div>
-<main><section id="scene">
+<div id="track" class="row"><button id="menu" data-i="blocks">전체 단계</button><b id="topic"></b><div id="progress"><span id="summary"></span><progress id="bar" max="50"></progress></div><button id="again">이 단계 처음부터</button></div>
+<main id="classic"><section id="scene">
 <div id="lesson"><div><h2 id="title"></h2><p id="task" aria-live="polite"></p><div id="answers"></div></div><button class="primary" id="next">다음 단계 →</button></div>
 <div id="actions"><div class="pill" id="count"></div><div class="tools"><button id="undo" data-i="undo">실행 취소</button><button id="redo" data-i="redo">다시 실행</button><button id="clear">모두 지우기</button><button id="hint">힌트</button><button id="solve">풀이 보기</button></div></div>
 <div id="space"><canvas aria-label="입체 모형"></canvas><div hidden id="toast" role="status"></div><div id="zoom"><button id="bigger">＋ 확대</button><button id="smaller">－ 축소</button></div></div>
@@ -133,6 +180,15 @@ dialog::backdrop{background:#102e4059}
 <g id="obAxis"><path d="M114 111H16M114 111V13" stroke="#008673" stroke-width="4" fill="none"/><path d="M114 111L184 41" stroke="#d28214" stroke-width="4"/><path d="M166 111Q166 90 151 74" stroke="#d28214" fill="none" stroke-width="2"/><text x="178" y="94">45°</text><text x="195" y="42">깊이 방향</text><text x="21" y="135">가로</text><text x="69" y="28">높이</text><text x="90" y="184">정면은 직각 유지</text></g>
 </svg><p id="concept"></p></div></div><div id="views"></div></section>
 </main>
+<main id="lab" hidden>
+<section id="work"><div class="mission"><div><h2 id="title50"></h2><p id="ask50"></p></div><button id="next50" class="primary">다음 단계 →</button></div>
+<div id="labbar" class="row between"><b id="number50"></b><div class="tools"><button id="u50">실행 취소</button><button id="r50">다시 실행</button><button id="hint50">힌트</button></div></div>
+<div id="model"><canvas id="model50"></canvas><div id="call50"></div></div>
+<div id="cam50" class="tools"></div><div id="tools50" class="tools"></div><div id="status50" role="status"></div>
+<div id="buttons50" class="tools"></div></section>
+<section id="side50"><div class="row between"><h2 id="sideTitle"></h2><div id="sideBtns" class="tools"></div></div><div id="sideBody"></div></section></main>
+<input type="file" id="load50" accept=".json,application/json" hidden>
+<div id="print50"></div>
 <dialog><div class="row between"><h2 id="heading"></h2><button class="icon" data-i="close" id="close" aria-label="닫기"></button></div><div id="choices"></div></dialog>
 <script>
 const $=s=>document.querySelector(s), by=id=>$('#'+id)
@@ -255,10 +311,10 @@ const oldRead=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return nu
 const valid=a=>Array.isArray(a)&&a.length===36&&a.every(v=>Number.isInteger(v)&&v>=0&&v<=6)
 const legacy=oldRead('cubeLab.lesson1')||{},previous=oldRead(key)||{}
 store=previous.work||{}
-completed=[...new Set([...(legacy.completed||[]),...(previous.completed||[])])].filter(i=>Number.isInteger(i)&&i>=0&&i<26)
+completed=[...new Set([...(legacy.completed||[]),...(previous.completed||[])])].filter(i=>Number.isInteger(i)&&i>=0&&i<50)
 const prior=oldRead('cubeLab.v1')
 function initial(i){
-const u=lessons[i]
+if(i>=26)return initLab(i+1);const u=lessons[i]
 let a=i<0?(valid(prior)?prior:zero()):blocks(u[3])
 if(i>=20)a=[20,22,23].includes(i)?blocks([14,14,15,15,20,20,21,21]):lessons[i===21?10:i===24?12:19][7].slice()
 return {a,mode:i===4||i>=15||i>=5&&i<=7?'rotate':'add',ink:[[],[],[]],hide:[false,false,false],guess:0,done:false,answer:0,tries:0,last:'',msg:'',hint:false,show:false,example:'',yaw:.68,pitch:.55,zoom:1,view:3,rot:i<=21?20:45,tilt:i===21?16:35,slant:i===22?18:45,depth:i===22||i===23?100:50,spin:0,ob:[22,23,24].includes(i)}
@@ -269,7 +325,7 @@ try{localStorage.setItem(key,JSON.stringify({work:store,completed,level,last}));
 by('saveState').textContent=saved?'✓ 이 브라우저에 저장됨':'저장 실패 · 브라우저 저장 공간을 확인하세요'
 by('saveState').className=saved?'':'error'
 }
-const record=()=>store[level],clone=a=>JSON.parse(JSON.stringify(a))
+const record=()=>store[Math.min(level,45)],clone=a=>JSON.parse(JSON.stringify(a))
 function put(s){record().s=S=s}
 function push(prev){
 const r=record();r.undo.push(prev);if(r.undo.length>65)r.undo.shift();r.redo=[]
@@ -288,16 +344,16 @@ r[dir==='undo'?'redo':'undo'].push(S);put(a.pop());render()
 }
 function go(i,hash=true){
 cancelMove();showGoal=true;level=i;if(i>=0)last=i
-if(!store[i])store[i]={s:initial(i),undo:[],redo:[]}
+if(!record())store[Math.min(i,45)]={s:initial(i),undo:[],redo:[]}
 S=record().s
 if(hash)try{history.replaceState(null,'',i<0?'#free':'#'+(i+1))}catch{}
 dialog.close();render();window.scrollTo(0,0)
 }
 function resume(){
 let h=location.hash.slice(1),n=Number(h)
-let i=n>=1&&n<=26&&Number.isInteger(n)?n-1:h==='free'?-1:previous.level??legacy.level??0
+let i=n>=1&&n<=50&&Number.isInteger(n)?n-1:h==='free'?-1:previous.level??legacy.level??0
 if(i===-1&&!store[-1]&&!valid(prior))i=last
-go(i>=-1&&i<26?i:0,false)
+go(i>=-1&&i<50?i:0,false)
 }
 window.onhashchange=resume
 function toast(m){
@@ -311,10 +367,10 @@ let b=document.createElement('button');b.textContent=label;b.onclick=()=>{dialog
 by('close').onclick=()=>dialog.close()
 by('close').textContent='닫기';by('close').className=''
 function menu(){
-box('완료한 단계 '+completed.length+' / 26')
+box('완료한 단계 '+completed.length+' / 50')
 for(const [a,b,t] of topics){
-let host=document.createElement('div')
-host.innerHTML='<h3>'+t+' · '+completed.filter(i=>i>=a&&i<b).length+' / '+(b-a)+'</h3><div class="list"></div>'
+let host=document.createElement('details');host.open=level>=a&&level<b
+host.innerHTML='<summary>'+t+' · '+completed.filter(i=>i>=a&&i<b).length+' / '+(b-a)+'</summary><div class="list"></div>'
 by('choices').append(host)
 for(let i=a;i<b;i++){
 let btn=choice((completed.includes(i)?'✓ ':'')+(i+1)+'. '+lessons[i][0]+(level===i?' · 현재':''),()=>go(i),host.lastChild)
@@ -329,21 +385,23 @@ go(-1);edit(()=>{put(initial(-1));S.a=zero();S.example=example})
 function samplesBox(){
 box('예제 따라 만들기','<p>빈 바닥에서 목표 그림을 보고 쌓아요. 실행 취소로 이전 작품을 복구할 수 있어요.</p>')
 for(const k of Object.keys(samples).slice(0,4))choice(k+' 따라 만들기',()=>startFree(k))
-choice('완성된 예제 불러오기',()=>{box('예제 불러오기');for(const k of Object.keys(samples))choice(k,()=>{go(-1);edit(()=>{S.a=sample(k);S.example='';S.hide=[false,false,false]})})})
+choice('완성된 예제 불러오기',()=>{box('예제 불러오기');for(const k of Object.keys(samples))choice(k,()=>{go(-1);edit(()=>{if(S.studio)put(initial(-1));S.a=sample(k);S.example='';S.hide=[false,false,false]})})})
 }
 function freeMenu(){
 box('자유 만들기','<p>새로 시작해도 실행 취소로 이전 작품을 되살릴 수 있어요.</p>')
 choice('빈 바닥에서 시작하기',()=>startFree(''))
 choice('예제 따라 만들기',samplesBox)
+choice('입체 설계 · 옆면과 빈 공간 만들기',()=>{go(-1);if(!S.studio)edit(()=>put(initLab(0,S.a)))})
+choice('작품 파일 열기',()=>by('load50').click())
 choice('만들던 작품 이어서 하기',()=>go(-1)).disabled=!store[-1]&&!valid(prior)
 }
 by('switch').onclick=()=>free()?go(last):freeMenu()
-by('again').onclick=()=>{if(free())return download()
+const classicReset=()=>{if(free())return download()
 box('이 단계를 처음부터 할까요?','<p>완료 기록은 남아요. 실행 취소로 지금 작업을 되살릴 수 있어요.</p>')
 choice('취소',()=>{});choice('처음부터 시작',()=>edit(()=>put(initial(level))))}
 by('clear').onclick=()=>{box('블록을 모두 지울까요?');choice('취소',()=>{});choice('모두 지우기',()=>edit(()=>{S.a=zero();S.mode='add'}))}
 by('undo').onclick=()=>undo('undo');by('redo').onclick=()=>undo('redo')
-document.onkeydown=e=>{if(!dialog.open&&(e.ctrlKey||e.metaKey)&&/^[zy]$/i.test(e.key)){e.preventDefault();undo(e.shiftKey||e.key.toLowerCase()==='y'?'redo':'undo')}}
+document.onkeydown=e=>{if(!dialog.open&&!e.target.matches('input,textarea,select')&&(e.ctrlKey||e.metaKey)&&/^[zy]$/i.test(e.key)){e.preventDefault();undo(e.shiftKey||e.key.toLowerCase()==='y'?'redo':'undo')}}
 by('full').hidden=!document.fullscreenEnabled
 by('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
 document.onfullscreenchange=()=>by('full').textContent=document.fullscreenElement?'전체 화면 종료':'전체 화면'
@@ -523,7 +581,7 @@ if(early()&&S.mode==='add')return level===2?15:14
 if((level===8||level===9)&&S.hint&&S.mode==='add')return data()[4].find(j=>S.a[j]<goal()[j])??-1
 return -1
 }
-function draw(){
+function draw(){if(!S||studio())return;
 mode=S.mode
 paint(canvas,ctx,S.a,S.yaw,S.pitch,projection()&&S.ob,S.slant,S.depth/100,S.zoom,hits,false)
 if(compare()){
@@ -650,16 +708,20 @@ by('concept').textContent=level<22?'수평선에서 왼쪽과 오른쪽으로 �
 by('feedback').textContent=S.msg||(compare()?'가장 높은 탑과 빈칸의 위치를 비교하세요.':'기준 그림 · '+(level<22?'점선은 수평선이에요.':'주황색이 깊이 선이에요.'))
 }
 function render(){
+by('classic').hidden=studio()
+by('lab').hidden=!studio()
+if(studio()){token++;renderLab();save();return}
+by('again').onclick=classicReset
 token++;hover=-1;linked=[];by('toast').hidden=true
 let f=free(),d=S.done,p=projection(),ask=level===1&&!S.guess,task=f?(S.example?'목표 그림과 같도록 쌓아 보세요.':'칸에 블록을 쌓고 화면을 끌어 돌려 보세요.'):data()[1]
 by('topic').textContent=f?'자유 만들기':topics.find(([a,b])=>level>=a&&level<b)[2]
-by('summary').textContent=completed.length+' / 26 완료';by('bar').value=completed.length
+by('summary').textContent=completed.length+' / 50 완료';by('bar').value=completed.length
 by('again').textContent=f?'이미지 저장':'이 단계 처음부터'
 by('switch').textContent=f?'단계 배우기':'자유 만들기'
 by('title').textContent=f?(S.example||'내 작품'):(d?'✓ ':'')+(level+1)+'단계 · '+data()[0]
 by('lesson').className=d?'won':''
-by('next').hidden=!d;by('next').textContent=level===25?'학습 정리':'다음 단계 →'
-by('next').onclick=()=>level===25?summary():go(level+1)
+by('next').hidden=!d;by('next').textContent=level===25?'27단계로 →':'다음 단계 →'
+by('next').onclick=()=>go(level+1)
 by('answers').innerHTML=''
 if(ask)task='한 개를 더 쌓아 2층이 되면 위에서는 몇 칸이 보일까요?'
 if(level===1&&!ask)task='예상한 답은 '+S.guess+'칸이에요. 윗면을 눌러 확인해 보세요.'
@@ -685,14 +747,14 @@ for(let k of ['add','remove','rotate']){
 by(k).setAttribute('aria-pressed',S.mode===k)
 by(k).className=level===3&&!d&&k==='remove'&&S.mode!==k?'focus':''
 }
-by('tip').hidden=p||d||$('nav').hidden||early()
+if(f){let b=document.createElement('button');b.textContent='입체 설계';b.onclick=()=>edit(()=>put(initLab(0,S.a)));by('answers').append(b)};by('tip').hidden=p||d||$('nav').hidden||early()
 by('tip').textContent=S.mode==='rotate'?'모형을 누른 채 끌어 보세요.':S.mode==='remove'?'기둥을 누르면 맨 위 블록 한 개가 사라져요.':'한 번 누르면 하나씩 쌓여요. 끌면 돌아가요.'
 if(p)syncView();else plans()
 if(d&&drawing()&&window.innerWidth<=850)window.scrollTo(0,0)
 draw();save()
 }
 function summary(){
-box('학습 정리 · '+completed.length+' / 26 완료','<p>① 위에서는 바닥 자리, 앞과 옆에서는 가장 높은 기둥을 확인해요.</p><p>② 등각투상은 두 바닥선이 각각 30°이고 세 축의 길이 비율이 같아요.</p><p>③ 사투상은 정면을 유지해요. 캐비닛 방식은 깊이를 절반으로 그려요.</p>')
+box('학습 정리 · '+completed.length+' / 50 완료','<p>① 위에서는 바닥 자리, 앞과 옆에서는 가장 높은 기둥을 확인해요.</p><p>② 등각투상은 두 바닥선이 각각 30°이고 세 축의 길이 비율이 같아요.</p><p>③ 사투상은 정면을 유지해요. 캐비닛 방식은 깊이를 절반으로 그려요.</p>')
 choice('완료 기록 보기',menu);choice('자유 만들기',freeMenu)
 }
 by('help').onclick=()=>box('사용법','<p>칸을 눌러 쌓고, 지우기를 고른 후 기둥을 눌러 맨 위 한 개를 지워요. 화면을 끌면 돌아가요.</p><p>평면도는 위, 정면도는 앞, 우측면도는 오른쪽에서 본 그림이에요. 위 그림 아래쪽이 앞이에요.</p><p>되돌리려면 실행 취소를 누르세요. 작업은 이 기기와 브라우저에만 저장돼요. 전체 단계에서 ✓로 완료 기록을 볼 수 있어요.</p><p>등각투상에서 보는 방향은 좌우 45°, 위아래 약 35.26°예요. 종이에 그린 두 바닥선은 각각 30°예요.</p><p>참고 자료 · <a target="_blank" rel="noopener" href="https://cmra.rec.ri.cmu.edu/products/vex_easy_c/curriculum/engineering_101/planning_project/background/pictorial_sketching/pictorial_sketching.pdf">투상법 참고 자료</a> · <a target="_blank" rel="noopener" href="https://www.fi.uu.nl/toepassingen/02015/toepassing_wisweb.xml.language%3Den.view%3Dbackground.html">위트레흐트대</a> · <a target="_blank" rel="noopener" href="https://www.mathlearningcenter.org/sites/default/files/documents/sample_materials/nc5-tg-2oct.pdf#page=59">수학학습센터</a></p>')
@@ -718,6 +780,666 @@ for(let j=0;j<36;j++){let col=j%6,row=Math.floor(j/6);g.fillStyle=set.has(col+',
 label('보는 방향',1230,262,28);label('위 그림 아래쪽이 앞이에요.',1230,325,23);label('입체 모형은 처음 시점이에요.',1230,371,22)
 let link=document.createElement('a');link.download='쌓기나무-내작품.png';link.href=c.toDataURL();link.click()
 }
+// Cell index = x + 6*y + 36*z. y=0 is the front edge.
+const range=n=>Array.from({length:n},(_,i)=>i),cells=range(36),space=range(216)
+const xyz=j=>[j%6,Math.floor(j/6)%6,Math.floor(j/36)]
+const col=a=>space.filter(j=>a[j%36]>Math.floor(j/36))
+function project3(v){
+ const planes=[new Set(),new Set(),new Set()]
+ for(const j of v){const [x,y,z]=xyz(j)
+  planes[0].add(x+6*(5-y));planes[1].add(x+6*(5-z));planes[2].add(y+6*(5-z))
+ }
+ return planes.map(s=>[...s].sort((a,b)=>a-b))
+}
+const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
+const heightsOf=v=>cells.map(j=>v.filter(k=>k%36===j).length)
+const sum=a=>a.reduce((s,t)=>s+t,0)
+const dims=v=>[0,1,2].map(i=>{let a=v.map(j=>xyz(j)[i]);return a.length?Math.max(...a)-Math.min(...a)+1:0})
+// Max: fill every footprint cell to min(front[x],right[y]).
+// Min: dynamic programming over the 12 required column/row maxima.
+function solve3(planes){
+ const high=(p,x)=>Math.max(0,...p.filter(j=>j%6===x).map(j=>6-Math.floor(j/6)))
+ let caps=cells.map(j=>{let [x,y]=xyz(j);return planes[0].includes(x+6*(5-y))?Math.min(high(planes[1],x),high(planes[2],y)):0})
+ if(!eq(project3(col(caps)),planes))return null
+ let dp=new Map([[0,zero()]]),full=0
+ caps.forEach((h,j)=>{
+  if(!h)return
+  let [x,y]=xyz(j),bits=(1<<x)|(64<<y),next=new Map()
+  full|=bits
+  for(let [mask,a] of dp)for(let b of new Set([1,h])){
+   let k=mask|(b===high(planes[1],x)?1<<x:0)|(b===high(planes[2],y)?64<<y:0)
+   let v=a.slice();v[j]=b
+   if(!next.has(k)||sum(next.get(k))>sum(v))next.set(k,v)
+  }
+  dp=next
+ })
+ let min=dp.get(full)
+ return {min,max:caps,lo:sum(min),hi:sum(caps)}
+}
+function shape(...rows){let a=zero();rows.forEach((r,y)=>[...r].forEach((s,x)=>a[7+x+6*y]=+s));return a}
+const layouts={
+ 27:shape('31','20'),28:shape('321','213','110'),
+ 29:shape('31','13'),30:shape('311','120','013'),
+ 31:shape('222','222'),32:shape('311','131','113'),
+ 34:shape('4111','0310','1222'),35:shape('4110','1213','0131','2111'),
+ 36:shape('211','020','030'),37:shape('112','320','041'),
+ 38:shape('410','120','011'),39:shape('312','041','221'),40:shape('21','12')
+}
+layouts[33]=layouts[32]
+const tasks={}
+for(let [n,a] of Object.entries(layouts)){
+ let planes=project3(col(a));tasks[n]={a,planes,...solve3(planes)}
+}
+function toggle(a,j){return a.includes(j)?a.filter(k=>k!==j):[...a,j].sort((x,y)=>x-y)}
+function broken(n){
+ let p=clone(tasks[n].planes)
+ if(n===36)p[0]=toggle(toggle(p[0],25),20)
+ if(n===37)p[1]=toggle(toggle(p[1],14),10)
+ if(n===38||n===39)p[2]=p[2].map(j=>j-j%6+4-j%6).sort((a,b)=>a-b)
+ if(n===39){p[0]=toggle(toggle(p[0],25),10);p[1]=toggle(toggle(p[1],14),9)}
+ if(n===40)p[1]=toggle(p[1],19)
+ return p
+}
+function frontHidden(v){return v.filter(j=>v.some(k=>k<j&&Math.floor(k/36)===Math.floor(j/36)&&k%6===j%6))}
+const layers=v=>range(6).map(z=>v.filter(j=>xyz(j)[2]===z).length)
+
+const studio=()=>level>=26||free()&&S?.studio,stage=()=>level+1
+topics.push([26,30,'공간 추리'],[30,35,'재료 최적화'],[35,40,'설계 검토'],[40,45,'제품 모델링'],[45,50,'창의 설계'])
+const unit=[
+['가려진 블록','총 6개예요. 앞에서 안 보이는 블록 수를 예상하세요.','앞의 4칸 뒤에 2개가 숨어요. 전체에서 보이는 칸을 빼면 돼요.'],
+['층별로 세기','모두 몇 개일지 먼저 예상하세요.','한 층씩 세면 같은 블록을 두 번 세지 않아요.'],
+['그대로인 그림','블록 한 개를 더 놓아도 세 그림이 그대로인 자리를 찾으세요.','같은 줄의 높은 탑이 새 블록을 가려 세 그림이 그대로예요.'],
+['두 가지 해답','세 그림에 맞는 첫 모형을 만들어 저장하세요.','바닥 자리와 줄마다 가장 높은 곳이 같으면 속이 달라도 같은 그림이 나와요.'],
+['덜어 내기','세 그림을 지키면서 불필요한 블록을 모두 덜어 내세요.','각 줄에 필요한 높이만 남겨도 같은 도면을 만들 수 있어요.'],
+['가장 적게','세 그림에 맞춰 쌓은 뒤 재료를 최대한 줄이세요.','높은 기둥 하나로 앞과 옆 두 조건을 함께 채울 수 있어요.'],
+['가장 많이','같은 도면을 유지하는 한도까지 블록을 추가하세요.','각 기둥은 앞과 옆에서 허용한 두 높이 중 낮은 쪽까지 쌓을 수 있어요.'],
+['예산 지키기','한 개에 500원이에요. 10,000원 안에서 목표 도면을 완성하세요.','가격은 블록 수에 500원을 곱해요. 필요한 높이를 남기고 여분을 덜어 내면 돼요.'],
+['절약 설계','12,000원 안에서 세 도면을 가장 적은 재료로 만드세요.','같은 모양에 재료를 적게 쓰면 비용이 줄고 남는 자재도 줄일 수 있어요.'],
+['평면도 수리','위에서 보고 틀린 자리를 눌러 고치세요.','윗모습은 블록이 놓인 자리마다 딱 한 칸이에요.'],
+['정면도 수리','가려진 탑까지 생각하며 앞 그림을 고치세요.','앞에서 겹친 기둥은 가장 높은 칸까지 보여요.'],
+['앞뒤 바로잡기','오른쪽에서 본 그림의 방향을 바로잡으세요.','오른쪽에서 보면 모형의 앞줄이 그림의 왼쪽이에요.'],
+['도면 종합 검토','세 그림에서 잘못된 칸을 찾아 고치세요.','위는 자리, 앞과 옆은 줄마다 보이는 높이를 확인해요.'],
+['만들 수 있을까?','세 그림을 동시에 만족하는 모형이 있는지 판단하세요.','앞과 옆의 최고 높이가 달랐어요. 모순을 고치니 실제로 쌓을 수 있어요.'],
+['반듯한 계단','폭 3칸, 깊이 3칸으로 한 층씩 높아지는 계단을 만드세요.','한 줄의 높이가 같고 뒤로 갈수록 한 층씩 올라가요.'],
+['연필꽂이','바닥과 벽은 막고, 위에서 연필이 들어갈 자리를 남기세요.','도면에 보이는 바닥 위로 빈 공간이 이어져 연필을 꽂을 수 있어요.'],
+['의자','다리 네 개 위에 좌판과 등받이를 놓으세요.','앉는 판 아래는 비고 뒤쪽 등받이는 판과 이어져 있어요.'],
+['책상','네 다리와 상판을 만들고 무릎이 들어갈 자리를 비우세요.','상판이 다리와 닿고 그 아래 가운데는 비어 있어요.'],
+['계단식 수납장','왼쪽은 낮게, 오른쪽은 높게 만들고 앞쪽에 열린 두 칸을 남기세요.','높이가 다른 두 선반과 앞에서 물건을 넣을 공간이 있어요.'],
+['문제 발견','누가 어떤 불편을 겪는지 정해 보세요.','사용자와 필요한 기능을 정하면 설계의 기준이 생겨요.'],
+['설계 조건','제품이 들어갈 공간과 재료 한도를 정하세요.','조건을 수치로 정하면 나중에 직접 확인할 수 있어요.'],
+['첫 시제품','시제품은 기능을 미리 시험하는 모형이에요. 조건에 맞게 만들어 저장하세요.','정한 크기와 비용 안에서 첫 모형을 만들었어요.'],
+['시험과 개선','첫 작품을 살펴보고 한 가지 이상 바꿔 보세요.','재료가 늘어도 필요한 기능을 더했다면 의미 있는 개선이에요.'],
+['제품 발표','설계 보고서를 확인하고 활동 소감을 남겨 보세요.','문제를 찾고 조건을 정해 모형을 만들고 개선했어요.']
+]
+lessons.push(...unit)
+const labels=['위','앞','오른쪽'],cash=n=>n.toLocaleString('ko-KR')+'원'
+function initLab(n,a=zero()){
+ let t=tasks[n]
+ let s={studio:true,a:zero(),done:false,msg:'',yaw:.68,pitch:.56,zoom:1,mode:'add',step:0,hints:0,layer:0,cut:false,glass:false,style:'3d',v:[],form:{},checked:[],parts:[],ink:[],goals:null}
+ if(n===0)s.v=col(a)
+ if([27,28,29,31,33,36,37,38,39].includes(n))s.v=col(n===33?t.min:t.a)
+ if(n===27){s.yaw=0;s.pitch=0}
+ if(n>=36&&n<=40)s.ink=broken(n)
+ if(n===31)s.mode='remove'
+ if(n>=46){s.form={kind:'정리함',who:'나',problem:'책상 위 물건이 섞여요',need:'물건을 나누어 보관하기',w:5,d:4,h:4,limit:40,money:20000};s.passed={}}
+ return s
+}
+const onProject=()=>stage()>=46
+function finished(){return onProject()?!!S.passed[stage()]:S.done}
+function winLab(){
+ if(onProject())S.passed[stage()]=true
+ else S.done=true
+ if(stage()&&!completed.includes(level))completed.push(level)
+ S.hints=0;S.msg=''
+}
+function expected(){
+ let n=stage(),t=tasks[n]
+ if(n===40&&S.goals)return S.goals
+ if(n===29)return t.planes
+ if(n>=36&&n<=39)return project3(S.v)
+ return t?.planes
+}
+const repair=()=>stage()>=36&&stage()<=39||stage()===40&&S.step===1
+function actionLab(){
+ let n=stage(),t=tasks[n],v=S.v,p=project3(v),m=v.length
+ if(n===27||n===28){
+  let correct=n===27?frontHidden(v).length:m
+  if(!S.step){
+   if(!S.pred)return say('먼저 예상한 수를 골라요.')
+   S.step=1;S.yaw=.75;S.pitch=.62;S.mode='rotate';S.msg='예상은 '+S.pred+'개였어요. '+(n===27?'모형을 옆으로 끌어 주황색 블록을 확인해요.':'1층부터 각 층을 눌러 확인해요.');return
+  }
+  if(n===27&&!S.rotated)return say('모형을 누르고 옆으로 끌어 보세요.')
+  if(n===28&&S.parts.length<3)return say('아직 확인하지 않은 층을 눌러 보세요.')
+  if(S.final!==correct)return say(n===27?'앞에서 보이는 칸 수를 전체 6개에서 빼세요.':'각 층의 개수를 한 번씩 더하세요.')
+  S.layer=0;return winLab()
+ }
+ if(n===40&&(!S.step||S.step===3))return say('만들 수 있는지 먼저 선택해요.')
+ if(repair()){
+  if(n===40){
+   if(!solve3(S.ink))return say('앞과 옆의 최고 높이가 같아야 해요. 각 줄도 비교하세요.')
+   if(S.ink.flat().length===0||diff3(broken(40),S.ink).flat().length!==1)return say('원래 도면에서 한 칸만 고쳐 보세요.')
+   S.goals=clone(S.ink);S.step=3;S.hints=0;return
+  }
+  if(!eq(S.ink,expected()))return say('다시 볼 그림 · '+labels.filter((_,i)=>!eq(S.ink[i],expected()[i])).join(' · '))
+  return winLab()
+ }
+ if(n>=41)return productAction(n)
+ if(!eq(p,expected()))return say('다른 그림 · '+labels.filter((_,i)=>!eq(p[i],expected()[i])).join(' · '))
+ if(n===29&&(m!==sum(t.a)+1||!col(t.a).every(k=>v.includes(k))))return say('처음 모양에 하나만 더하세요. 실행 취소도 가능해요.')
+ if(n===30){
+  if(!S.first){S.first=v.slice();S.v=[];S.step=1;S.hints=0;return}
+  if(range(4).some(i=>eq(turned(heightsOf(S.first),i),heightsOf(v))))return say('첫 작품과 다른 기둥 높이를 찾아보세요.')
+ }
+ if((n===34||n===35)&&m>budget()/500)return say('예산이 넘었어요. 겹쳐 보이는 블록을 줄여요.')
+ if([31,32,35].includes(n)&&m>t.lo)return say('도면이 정확해요. 재료를 더 줄일 수 있을까요?')
+ if(n===33&&m<t.hi)return say('세 그림이 맞아요. 더 쌓을 자리를 찾아보세요.')
+ winLab()
+}
+function say(m){S.msg=m}
+const budget=()=>stage()===35?12000:10000
+const diff3=(a,b)=>a.map((p,i)=>[...new Set([...p,...b[i]])].filter(j=>p.includes(j)!==b[i].includes(j)))
+
+const C=by('model50'),tau=Math.PI*2
+let surfaces=[],grab=null,focus50=-1
+function picture(c,v,opt={},mark=[],tone='#ffac58'){
+ const live=c===C,w=live?c.clientWidth:c.width,h=live?c.clientHeight:c.height
+ if(!w||!h)return
+ let g=c.getContext('2d'),d=live?Math.min(2,devicePixelRatio):1
+ c.width=w*d;c.height=h*d;g.scale(d,d)
+ if(live)surfaces=[]
+ let {yaw=.68,pitch=.56,style='3d',zoom=1,glass=false}=opt
+ if(style==='iso'){yaw=Math.PI/4;pitch=isoPitch}
+ let ob=style==='ob',s=ob?Math.SQRT1_2/2:Math.sin(yaw),a=ob?1:Math.cos(yaw),b=Math.sin(pitch),r=Math.cos(pitch)
+ let point=([x,y,z])=>[a*(x-3)+s*(y-3),ob?-s*(y-3)-z:b*((x-3)*s-(y-3)*a)-r*z]
+ const ground=(x,y,z,w=1,h=1)=>[[x,y,z],[x+w,y,z],[x+w,y+h,z],[x,y+h,z]]
+ let list=ground(0,0,0,6,6).concat(v.flatMap(j=>{let [x,y,z]=xyz(j);return ground(x,y,z+1).concat(ground(x,y,z))})).map(point)
+ let low=Math.min(...list.map(p=>p[1])),high=Math.max(...list.map(p=>p[1]))
+ let f=zoom*Math.min((w-36)/(Math.max(...list.map(p=>p[0]))*2),(h-42)/Math.max(high-low,1))
+ function xy(pos){let [x,y]=point(pos);return [w/2+x*f,h/2+(y-(high+low)/2)*f]}
+ function tile(P,color,j,side,line='#116b65'){
+  let path=new Path2D(),points=P.map(xy)
+  points.forEach((p,i)=>path[i?'lineTo':'moveTo'](...p));path.closePath()
+  g.fillStyle=color;g.fill(path);g.strokeStyle=line;g.lineWidth=live?1:Math.max(.8,w/580);g.stroke(path)
+  if(live)surfaces.push({path,j,side,center:[0,1].map(i=>sum(points.map(p=>p[i]))/4)})
+ }
+ for(let j of cells){let [x,y]=xyz(j);tile(ground(x,y,0),live&&j===focus50?'#f9da8a':'#f9fcfc',j,0,'#b8cdd1')}
+ const score=j=>{let [x,y,z]=xyz(j);return x*s-y*a+z*(ob?s:b)}
+ for(let j of [...v].sort((x,y)=>score(x)-score(y))){
+  const [x,y,z]=xyz(j),X=x+(s>=0?1:0),Y=y+(a>=0?0:1)
+  let flag=mark.includes(j)?tone:live&&focus50===j?'#ffda83':null
+  g.globalAlpha=glass?.43:1
+  if(Math.abs(s*r)>1e-7||ob)tile([[X,y,z],[X,y+1,z],[X,y+1,z+1],[X,y,z+1]],flag||'#098e84',j,s>=0?1:-1)
+  if(Math.abs(a*r)>1e-7||ob)tile([[x,Y,z],[x+1,Y,z],[x+1,Y,z+1],[x,Y,z+1]],flag||'#46c8ad',j,a>=0?-6:6)
+  if(b>1e-7||ob)tile(ground(x,y,z+1),flag||'#a1eed9',j,36)
+ }
+ g.globalAlpha=1
+ if(live&&pitch>.02){g.font='bold 12px Malgun Gothic';g.fillStyle='#1e4a56';g.textAlign='center'
+ for(let [p,t] of [[[3,-.48,0],'앞'],[[6.6,3,0],'오른쪽']]){
+ let [x,y]=xy(p);g.fillText(t,Math.max(20,Math.min(w-20,x)),Math.max(14,Math.min(y+5,h-5))) }}
+}
+function thumb(v,opt={},mark=[],tone){
+ let c=document.createElement('canvas');c.width=500;c.height=340;picture(c,v,opt,mark,tone);return c.toDataURL()
+}
+const lock50=()=>[27,28].includes(stage())&&!S.step
+const in3=()=>free()||stage()>=41
+const editable50=()=>!finished()&&!repair()&&(![27,28,36,37,38,39,40,46,47,50].includes(stage())||stage()===40&&S.step===2)
+function redraw(){
+ if(!S||!studio())return
+ let v=S.v.filter(j=>!S.layer||(S.cut?xyz(j)[2]<S.layer:xyz(j)[2]===S.layer-1))
+ let marks=[27,28].includes(stage())&&S.step?frontHidden(S.v):stage()===30&&S.first&&finished()?v.filter(j=>!S.first.includes(j)):[] 
+ picture(C,v,S,marks)
+}
+new ResizeObserver(redraw).observe(C)
+function pick50(e){
+ if(C.width!==Math.round(C.clientWidth*Math.min(2,devicePixelRatio))||C.height!==Math.round(C.clientHeight*Math.min(2,devicePixelRatio)))redraw()
+ let box=C.getBoundingClientRect(),g=C.getContext('2d')
+ return surfaces.findLast(o=>g.isPointInPath(o.path,e.clientX-box.left,e.clientY-box.top))
+}
+function actCell(o){
+ if(!o)return say('바닥 칸이나 블록을 눌러요.')
+ let {j,side}=o,k=j%36,v=S.v
+ if(!editable50())return say(lock50()?'예상한 수를 먼저 골라요.':'화면을 끌어 살펴보세요.')
+ if(!in3()){
+  let a=heightsOf(v)
+  if(S.mode==='remove'&&!a[k]||S.mode==='add'&&a[k]===6)return say('빈칸은 지울 수 없고 최대 6층까지 쌓아요.')
+  if(stage()===29&&S.mode==='add'&&v.length>=sum(tasks[29].a)+1)return say('한 개만 추가해요. 실행 취소로 자리를 바꿔요.')
+  a[k]+=S.mode==='add'?1:-1;S.v=col(a)
+ }else{
+  let z=S.layer-1,to=side?j+side:k+36*Math.max(0,z)
+  if(S.mode==='remove'){if(!side)return say('지울 블록을 직접 누르세요.');S.v=v.filter(x=>x!==j);return}
+  if(to>=216||to<0||sum(xyz(to).map((n,i)=>Math.abs(n-xyz(j)[i])))!==1&&side)return say('바닥 안에서 6층까지만 만들어요.')
+  if(v.includes(to))return say('이미 블록이 있어요. 전체 보기를 눌러 확인하세요.')
+  S.v=toggle(v,to)
+  if(S.layer&&xyz(to)[2]!==z)S.layer=0
+ }
+}
+C.onpointerdown=e=>{if(grab||e.button!==0)return;C.setPointerCapture(e.pointerId);grab={id:e.pointerId,x:e.clientX,y:e.clientY,prev:clone(S),o:pick50(e)}}
+C.onpointermove=e=>{
+ if(!grab){let o=pick50(e);focus50=o?.j??-1;redraw();return}
+ if(e.pointerId!==grab.id||lock50())return
+ let dx=e.clientX-grab.x,dy=e.clientY-grab.y
+ if(Math.hypot(dx,dy)<6&&!grab.moved)return
+ grab.moved=true;S.style='3d';S.yaw=grab.prev.yaw-dx*.012;S.pitch=Math.max(.04,Math.min(Math.PI/2,grab.prev.pitch+dy*.009));redraw()
+}
+C.onpointerup=e=>{
+ if(!grab||grab.id!==e.pointerId)return
+ let b=grab;grab=null
+ edit(()=>{if(!b.moved)actCell(b.o);else if(Math.abs(b.prev.yaw-S.yaw)>.22)S.rotated=true},b.prev)
+}
+C.onpointercancel=()=>{if(grab){put(grab.prev);grab=null;redraw()}}
+C.onpointerleave=()=>{focus50=-1;redraw()}
+
+const esc=text=>String(text??'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]))
+const board=by('sideBody')
+function addBtn(host,label,click,active,cl=''){
+ let b=document.createElement('button');b.textContent=label;b.className=cl
+ if(active!==undefined)b.setAttribute('aria-pressed',!!active)
+ b.onclick=click;(typeof host==='string'?by(host):host).append(b);return b
+}
+function note(t,warn=false){
+ let p=document.createElement('p');p.className='note50'+(warn?' warn':'');p.textContent=t;board.append(p);return p
+}
+function markup(html){board.insertAdjacentHTML('beforeend',html);return board.lastElementChild}
+function trio(p,marks=[],editable=[],title=''){
+ return '<div class="'+(editable.length?'big':'trio')+'">'+p.map((arr,i)=>'<figure class="'+(editable.includes(i)?'hot':'')+'" data-axis="'+i+'"><figcaption>'+(editable.includes(i)?'✎ ':'')+labels[i]+'</figcaption>'+svgGrid(new Set(arr.map(j=>j%6+','+Math.floor(j/6))),marks[i]?.map(j=>({k:j%6+','+Math.floor(j/6),sign:arr.includes(j)?'×':'＋'}))||[])+'</figure>').join('')+title+'</div>'
+}
+const pair=(a,b,t1,t2)=>'<div class="pair"><figure>'+t1+'<img src="'+thumb(a,{},a.filter(j=>!b.includes(j)))+'"></figure><figure>'+t2+'<img src="'+thumb(b,{},b.filter(j=>!a.includes(j)))+'"></figure></div>'
+function chooser(key,values){
+ let host=markup('<div class="line"></div>')
+ for(let x of values)addBtn(host,x+'개',()=>edit(()=>S[key]=x),S[key]===x)
+}
+function abc50(n){
+ let t=tasks[n],v=S.v,p=project3(v),m=v.length,after=finished()
+ if(n===27||n===28){
+  by('sideTitle').textContent=!S.step?'먼저 예상해요':'예상을 확인해요'
+  if(!S.step){note(n===27?'정면에 보이는 네모를 먼저 세세요. 뒤쪽도 모두 합쳐 6개예요.':'보이지 않는 아래층까지 생각해요. 예상은 틀려도 괜찮아요.');chooser('pred',n===27?[1,2,3,4]:[10,12,13,14,15,16]);return}
+  note('처음 예상 · '+S.pred+'개   |   주황색은 처음 정면에서 가려졌던 블록이에요.')
+  if(n===28){
+   let r=markup('<div class="line"></div>')
+   for(let z of [1,2,3])addBtn(r,(S.parts.includes(z)?'✓ ':'')+z+'층',()=>edit(()=>{S.layer=z;if(!S.parts.includes(z))S.parts.push(z)}),S.layer===z)
+   addBtn(r,'전체',()=>edit(()=>S.layer=0))
+   markup('<div class="trio">'+layers(v).slice(0,3).map((l,i)=>'<figure>'+(i+1)+'층'+(S.parts.includes(i)?svgGrid(new Set(project3(v.filter(j=>xyz(j)[2]===i))[0].map(j=>j%6+','+Math.floor(j/6))))+l+'개':' · ?')+'</figure>').join('')+'</div>')
+  }else if(S.rotated)markup(trio(p))
+  if(n===27?S.rotated:S.parts.length===3){
+   if(after){note(n===28?layers(v).slice(0,3).join(' + ')+' = '+m+'개':'6 − 4 = 2개');return}
+   note(n===27?'처음에 숨어 있던 블록은 몇 개인가요?':'세 층을 합치면 몇 개인가요?');chooser('final',n===27?[1,2,3,4]:[10,12,13,14,15,16])
+  }
+  return
+ }
+ let want=expected(),actual=repair()?S.ink:p,diff=diff3(actual,want),same3=eq(actual,want)
+ if(n===40&&(!S.step||S.step===3)){
+  by('sideTitle').textContent=S.step?'수정한 도면 · 가능 여부':'도면 A · 가능 여부';markup(trio(S.ink))
+  let host=markup('<div class="line"></div>')
+  for(let x of [true,false])addBtn(host,x?'만들 수 있어요':'만들 수 없어요',()=>edit(()=>{if(x!==!!solve3(S.ink))say('앞과 오른쪽에서 가장 높은 곳을 다시 비교해요.');else{S.step=x?2:1;S.hints=0}}))
+  return
+ }
+ if(repair()){
+  by('sideTitle').textContent='틀린 칸을 눌러요'
+  const ed=after?[]:n<39?[n-36]:[0,1,2]
+  let host=markup(trio(S.ink,S.hints>=3?diff:[],ed,'<div class="cover">'+(n===40?'한 칸만 고치세요.':'다시 누르면 지워져요.')+'</div>'))
+  for(let fig of host.querySelectorAll('.hot'))fig.onclick=e=>{
+   let k=e.target.dataset.cell;if(!k)return
+   let [x,y]=k.split(',').map(Number),i=+fig.dataset.axis
+   edit(()=>S.ink[i]=toggle(S.ink[i],x+6*y))
+  }
+  return
+ }
+ by('sideTitle').textContent='목표와 비교'
+ if(n===31)note('처음 12개  ·  현재 '+m+'개  ·  절약 '+(12-m)+'개 ('+((12-m)/12*100).toFixed(1)+'%)')
+ if([34,35].includes(n))note('한 개 500원  ·  사용 '+cash(m*500)+'  ·  '+(m*500>budget()?'초과 ':'남음 ')+cash(Math.abs(budget()-m*500))+'  ·  '+(same3?'✓ 도면 일치':'도면 확인 중'),m*500>budget())
+ if(n===30&&S.first||n===35&&after)markup(pair(S.first||col(t.min),v,n===30?'첫 작품':'최소 예시','내 작품'))
+ if(n===33&&after)note('최소 '+t.lo+'개 · 최대 '+t.hi+'개 · 차이 '+(t.hi-t.lo)+'개')
+ if(n===29)note(same3?'✓ 세 그림이 같아요.':'바뀐 방향 · '+labels.filter((_,i)=>diff[i].length).join(' · '))
+ markup('<h3>'+(n===29?'추가 전':'목표')+'</h3>'+trio(want)+'<h3>'+(n===29?'추가 후':'내 그림')+'</h3>'+trio(p,S.hints>=3?diff:[]))
+}
+function labControls(n){
+ const camera=(txt,fn,on)=>addBtn('cam50',txt,()=>edit(fn),on)
+ if(!lock50()&&!(n===40&&S.step!==2)){
+  for(let [label,y,p] of [['위',0,Math.PI/2],['앞',0,0],['오른쪽',Math.PI/2,0],['입체',.68,.56]])camera(label,()=>{S.yaw=y;S.pitch=p;S.style='3d';S.zoom=1})
+  for(let [txt,k] of [['− 축소',-.15],['＋ 확대',.15]])camera(txt,()=>S.zoom=Math.max(.55,Math.min(1.6,S.zoom+k)))
+ }
+ if(editable50()){
+  for(let [k,t] of [['add','＋ 쌓기'],['remove','− 지우기']])addBtn('tools50',t,()=>edit(()=>S.mode=k),S.mode===k,k==='remove'?'danger':'')
+ }
+ if(in3())advanced(n,camera)
+}
+function renderLab(){
+ let n=stage(),d=finished(),u=unit[n-27]
+ for(let id of ['cam50','tools50','buttons50','sideBtns','sideBody'])by(id).innerHTML=''
+ by('topic').textContent=free()?'자유 만들기':topics.find(([a,b])=>level>=a&&level<b)[2]
+ by('summary').textContent=completed.length+' / 50 완료';by('bar').value=completed.length
+ by('switch').textContent=free()?'단계 배우기':'자유 만들기'
+ by('again').textContent=free()?'작품 저장':onProject()?'작품 관리':'이 단계 처음부터'
+ by('again').onclick=free()||onProject()?manage:classicReset
+ by('title50').textContent=free()?'자유 입체 설계':(d?'✓ ':'')+n+'단계 · '+u[0]
+ by('ask50').textContent=d?u[2]:!n?'블록의 옆면이나 윗면을 눌러 이어 붙이세요.':n===30&&S.first?'같은 그림으로 다른 작품을 만드세요.':n===40&&S.step===3?'수정한 도면으로 이제 만들 수 있을까요?':n===40&&S.step===1?'모순되는 한 칸을 바로잡으세요.':n===40&&S.step===2?'수정한 그림대로 모형을 쌓아 증명하세요.':n<=28&&S.step?'예상과 실제를 비교해요.':u[1]
+ $('.mission').className='mission'+(d?' won':'')
+ by('number50').textContent=n===27||n===28||n===40&&S.step!==2?'관찰하기':'블록 '+S.v.length+'개'
+ by('u50').disabled=!record().undo.length;by('r50').disabled=!record().redo.length
+ by('hint50').hidden=!n||d||lock50()
+ by('hint50').textContent=S.hints>=3?'풀이 보기':'힌트 '+(S.hints+1)
+ if(onProject()&&n>46&&!S.passed[n-1]){let k=46;while(S.passed[k]&&k<n)k++;addBtn('buttons50',k+'단계부터 이어서 하기',()=>go(k-1))}
+ by('next50').hidden=!d;by('next50').textContent=n===50?'학습 성과':'다음 단계 →'
+ by('model').hidden=n===40&&S.step!==2
+ by('call50').textContent=[46,47].includes(n)&&!S.v.length?'48단계에서 만들 공간이에요':lock50()?'먼저 예상해요':in3()&&S.layer?S.layer+'층'+(S.cut?'까지':'만'):'끌어서 돌리기'
+ by('work').classList.toggle('formStep',[46,47,50].includes(n))
+ labControls(n)
+ if(n>=27&&n<=40)abc50(n);else productUI(n)
+ if(n&&!d&&!(n===40&&(!S.step||S.step===3))){
+  let txt=n<=28&&!S.step?'예상하고 확인하기':n===30&&!S.first?'첫 작품 저장':n===48?'시제품 저장':n===49?'개선 완료':n===50?'발표 완료':n>=46?'기록 완료':'확인하기'
+  addBtn('buttons50',txt,()=>edit(actionLab),undefined,'primary').id='grade50'
+ }
+ addBtn('buttons50',n>=46?'기록 보기 ↓':'그림 보기 ↓',()=>by('side50').scrollIntoView(),undefined,'panelLink')
+ addBtn('sideBtns','모형 ↑',()=>by('work').scrollIntoView(),undefined,'panelLink')
+ by('status50').textContent=S.msg||(!d&&S.hints?hintText(n):'')||(d&&topics.some(t=>t[1]===n&&completed.filter(i=>i>=t[0]&&i<t[1]).length===t[1]-t[0])?'✓ '+by('topic').textContent+' 주제를 마쳤어요.':'')
+ redraw()
+}
+by('u50').onclick=()=>undo('undo');by('r50').onclick=()=>undo('redo')
+by('next50').onclick=()=>stage()===50?results50():go(level+1)
+by('hint50').onclick=()=>S.hints===3?explain():edit(()=>S.hints++)
+
+function hintText(n){
+ let h=S.hints
+ if(h===3&&n>=29&&n<=35&&eq(project3(S.v),expected())){
+ let v=tasks[n],j=S.a.findIndex((_,j)=>{let a=heightsOf(S.v);if(n===30||n===29||n===33){if(a[j]>=v.max[j])return false;a[j]++}else{if(!a[j])return false;a[j]--}return eq(project3(col(a)),expected())})
+ return j>=0?'◎ 앞에서 '+(1+Math.floor(j/6))+'번째 줄, 왼쪽 '+(1+j%6)+'번째 기둥을 확인해요.':'높은 기둥을 옮겨 두 방향에 함께 쓰세요. 풀이를 볼 수 있어요.'
+}
+ if(h===3)return n<=28?'주황색은 앞에 가려진 블록이에요. 예상 후 돌려 보세요.':n<=40?'＋는 필요한 칸, ×는 여분이에요. 앞과 옆을 다시 대조해요.':n<=45?'참고 모형의 층마다 ＋는 빠진 칸, ×는 넘친 칸이에요.':'확인할 조건과 ✓ 표시를 비교해요. 기능은 직접 판단하세요.'
+ if(n===27)return h===1?'앞에서 보이는 칸을 세요.':'왼쪽 3칸과 오른쪽 1칸을 합쳐요.'
+ if(n===28)return h===1?'위에서 본 자리 수가 1층의 개수예요.':'2층 이상인 자리만 다시 세요.'
+ if(n<=40){
+ let dif=diff3(repair()||n===40&&!S.step?S.ink:project3(S.v),expected()),i=dif.findIndex(a=>a.length)
+ if(i>=0)return h===1?labels[i]+' 방향을 살펴보세요.':labels[i]+' 그림 왼쪽부터 '+(1+dif[i][0]%6)+'번째 세로줄을 보세요.'
+ return h===1?'앞뒤로 겹치는 자리를 찾아요.':'앞과 옆에서 모두 다른 기둥에 가려지는 칸의 높이를 바꿔 보세요.'
+ }
+ if(n<=45)return h===1?'층별로 아래부터 모양을 비교하세요.':'참고 그림 옆의 층을 골라 다리와 빈칸을 구별하세요.'
+ return h===1?'누가 무엇을 쓸지 떠올려 보세요.':'제품의 빈 공간과 크기, 예산을 차례로 확인하세요.'
+}
+function explain(){
+ let n=stage(),t=tasks[n]
+ box(n>=46?'설계 예시':'풀이 보기','<p>'+unit[n-27][2]+'</p>')
+ if(n<=40){
+ let sol=n===40&&S.goals?solve3(S.goals):t
+ let a=n===30&&S.first?(eq(S.first,col(sol.max))?sol.min:sol.max):n===33?sol.max:n===29?tasks[29].a.map((v,j)=>j===8?v+1:v):n<=28||n>=36&&n<40?t.a:sol.min
+ let v=col(a)
+ by('choices').insertAdjacentHTML('beforeend','<p>'+(n===28?'1층부터 '+layers(v).slice(0,3).join(' + ')+' = '+v.length+'개':n===27?'6개 중 4개가 보여서 2개가 숨어요.':n===30?'다른 예시도 가능해요. 같은 줄의 높은 기둥에 가려진 칸을 조절해 보세요.':n===40?'앞 그림의 혼자 솟은 3층 칸을 지워요.':n>=31&&n<=35?'최소 '+sol.lo+'개, 최대 '+sol.hi+'개예요.':'그림을 방향별로 비교하세요.')+'</p>'+trio(project3(v))+'<p>위에서 본 숫자는 각 기둥의 높이예요. 아래가 앞이에요.</p><div style="width:180px;margin:auto">'+svgGrid(new Set(project3(v)[0].map(j=>j%6+','+Math.floor(j/6))),[],[],a)+'</div>')
+ }else showExample(n)
+}
+
+// Reference models use physical parts, never silhouettes alone.
+function product(n,w=n===45?5:n===44?4:3,d=n===44||n===45?2:3,h=3,x0=0,y0=0){
+ return space.filter(j=>{
+ let [x,y,z]=xyz(j);x-=x0;y-=y0
+ if(x<0||y<0||x>=w||y>=d)return false
+ let xEdge=x===0||x===w-1,yEdge=y===0||y===d-1
+ if(n===41)return z<=y
+ if(n===42)return z<h&&(!z||xEdge||yEdge)
+ if(n===43||n===44)return z===h-1||z<h-1&&xEdge&&yEdge||n===43&&z>=h&&z<h+2&&y===d-1
+ return z===0||x<=2&&z===2||x>=2&&z===4||z<2&&x===0||z<4&&(x===2||x===4)
+ })
+}
+const exemplars=range(5).map(i=>product(41+i))
+const info50=['면이 넓은 쪽을 앞으로 두세요. 뒤로 갈수록 높이가 1, 2, 3칸이에요.','가로·깊이 3칸 이상, 높이 2층 이상. 바닥 한 층과 네 벽, 열린 내부를 만들어요.','너비·깊이 3칸 이상. 네 모서리에 다리, 빈틈없는 좌판, 뒤에 두 층 등받이를 놓아요.','가로 4칸, 깊이 2칸 이상. 다리 높이는 2층 이상, 상판은 한 층으로 덮어요.','너비 5칸, 깊이 2칸 이상. 바닥은 1층, 왼쪽 선반은 3층, 오른쪽은 5층이에요.']
+function productPass(n,v){
+ if(!v.length)return false
+ let [w,d,h]=dims(v),x=Math.min(...v.map(j=>j%6)),y=Math.min(...v.map(j=>xyz(j)[1]))
+ let size=[w===3&&d===3,w>=3&&d>=3&&h>=2,w>=3&&d>=3&&h>=4,w>=4&&d>=2&&h>=3,w===5&&d>=2][n-41]
+ return size&&eq([...v].sort((a,b)=>a-b),product(n,w,d,n===43?h-2:h,x,y))
+}
+function advanced(n,cam){
+ if(![46,47,50].includes(n)){
+ for(let [t,k] of [['등각','iso'],['사투상','ob']])cam(t,()=>{S.style=S.style===k?'3d':k},S.style===k)
+ let el=document.createElement('select');el.id='layer50';el.setAttribute('aria-label','층 선택')
+ el.innerHTML=['전체 층',...range(6).map(z=>z+1+'층')].map((s,i)=>'<option value="'+i+'">'+s+'</option>').join('')
+ el.value=S.layer;el.onchange=()=>edit(()=>S.layer=+el.value);by('tools50').append(el)
+ if(S.layer)addBtn('tools50',S.cut?'위층 숨김':'한 층만',()=>edit(()=>S.cut=!S.cut),S.cut)
+ addBtn('tools50','투명',()=>edit(()=>S.glass=!S.glass),S.glass)
+ }
+ if(free()){
+ addBtn('buttons50','전체 지우기',()=>{box('모두 지울까요?');choice('취소',()=>{});choice('지우기',()=>edit(()=>S.v=[]))})
+ addBtn('buttons50','기둥 모드',()=>{if(!eq(S.v,col(heightsOf(S.v))))return box('빈 공간이 있어요','<p>아래가 빈 블록은 기둥으로 바꿀 수 없어요. 작품을 저장한 뒤 빈 바닥에서 시작하세요.</p>');edit(()=>{let a=heightsOf(S.v);put(initial(-1));S.a=a})})
+ }
+}
+const preset=[
+ ['정리함','책상 위 물건이 섞여요','물건을 나누어 보관하기',5,4,4,40],
+ ['연필꽂이','필기구를 나누고 싶어요','필기구를 세우기',4,4,4,48],
+ ['휴대폰 거치대','화면을 세워 보고 싶어요','기기를 받치기',5,3,4,30],
+ ['책꽂이','좁은 곳에 책을 두고 싶어요','책이 쓰러지지 않게 하기',6,4,5,60],
+ ['내 아이디어','','',6,6,6,60]]
+const questions=['필요한 기능이 있나요?','사용하기 편한가요?','덜어 낼 재료가 있나요?','크기가 적당한가요?','더 나은 방법을 생각했나요?']
+function limits(f){
+ if(![f.w,f.d,f.h].every(x=>Number.isInteger(x)&&x>=1&&x<=6))return '가로·깊이·높이는 1~6 사이의 정수로 입력하세요.'
+ if(!Number.isInteger(f.limit)||f.limit<1||f.limit>216)return '블록은 1~216개로 정하세요.'
+ if(!Number.isInteger(f.money)||f.money<500||f.money>10000000)return '예산은 최소 한 개 값인 500원부터 1천만 원까지예요.'
+ let cap=Math.min(f.w*f.d*f.h,f.limit,Math.floor(f.money/500))
+ if(cap<2)return '한 개만 쓸 수 있어요. 두 번째 설계에서 모양을 바꾸려면 두 칸 이상 필요해요.'
+ if(f.kind==='연필꽂이'&&(f.w<3||f.d<3||f.h<2||cap<17))return '한 칸이 빈 연필꽂이에는 최소 3×3×2 공간과 17개, 8,500원이 필요해요.'
+ return ''
+}
+const usable=f=>Math.min(f.w*f.d*f.h,f.limit,Math.floor(f.money/500))
+function metrics(v){
+ const f=S.form,m=v.length,d=dims(v)
+ let sizes=d.every((k,i)=>k<=[f.w,f.d,f.h][i])
+ return [(sizes?'✓':'×')+' 크기 '+d.join('×')+' / '+[f.w,f.d,f.h].join('×'),(m<=f.limit?'✓':'×')+' 재료 '+m+' / '+f.limit+'개',(m*500<=f.money?'✓':'×')+' 비용 '+cash(m*500)+' / '+cash(f.money)]
+}
+function designIssue(v){
+ if(!v.length)return '바닥부터 블록을 놓으세요.'
+ if(limits(S.form))return limits(S.form)
+ let bad=metrics(v).find(x=>x.startsWith('×'))
+ if(bad)return bad+' · 조건에 맞게 줄여 보세요.'
+ let seen=v.filter(j=>j<36)
+ for(let j of seen)for(let k of v)if(!seen.includes(k)&&sum(xyz(j).map((x,i)=>Math.abs(x-xyz(k)[i])))===1)seen.push(k)
+ if(seen.length<v.length)return '공중에 뜬 블록을 바닥과 이어 주세요. 실제 강도는 따로 시험해야 해요.'
+ return ''
+}
+const compareWords=(v,u)=>'추가 '+v.filter(j=>!u.includes(j)).length+'개 · 제거 '+u.filter(j=>!v.includes(j)).length+'개'
+const stat=v=>v.length+'개 · '+cash(v.length*500)+' · '+dims(v).join('×')
+function productAction(n){
+ if(n<=45){
+  if(!productPass(n,S.v))return say('빈 공간과 바닥, 높이를 층별로 다시 확인하세요. '+info50[n-41])
+  S.layer=0;S.glass=false;winLab();return
+ }
+ let f=S.form
+ if(!['name','who','problem','need'].every(k=>f[k]?.trim()))return say('46단계에서 제품 이름과 사용자, 문제, 기능을 채워 주세요.')
+ if(n>46&&!S.passed[n-1])return say((n-1)+'단계를 먼저 마치세요. 전체 단계에서 돌아갈 수 있어요.')
+ if(n>=47&&limits(f))return say(limits(f))
+ if(n>=48&&designIssue(S.v))return say(designIssue(S.v))
+ if(n===48){S.first=S.v.slice();S.layer=0}
+ if(n===49){
+  if(!S.first||eq(S.first,S.v))return say('첫 작품에서 블록을 옮기거나 더하고 빼세요.')
+  if(questions.some((_,i)=>!f['test'+i]))return say('다섯 질문에 답하며 모형을 점검하세요.')
+  if(!f.reason?.trim())return say('어떤 기능을 왜 바꿨는지 적어 주세요.')
+ }
+ if(n===50&&!f.reflection?.trim())return say('활동 소감을 한 줄 적어 보세요.')
+ winLab()
+}
+function field(host,key,label,values,wide=false){
+ let f=S.form,el=document.createElement('label')
+ el.className=wide?'wide':'';el.textContent=label
+ let i=document.createElement(Array.isArray(values)?'select':'input')
+ i.id='f_'+key;i.autocomplete='off'
+ if(Array.isArray(values))for(const t of values)i.add(new Option(t||'선택',t))
+ else{i.type=values==='num'?'number':'text';i.maxLength=wide?64:24;if(i.type==='number'){i.min=1;i.max=key==='money'?10000000:key==='limit'?216:6}}
+ i.value=f[key]??''
+ let original
+ i.onfocus=()=>original=clone(S)
+ i.oninput=()=>{
+  if(!original)original=clone(S)
+  f[key]=values==='num'?Number(i.value):i.value
+  if(key==='kind'){let [kind,problem,need,w,d,h,limit]=preset[i.selectedIndex];Object.assign(f,{kind,problem,need,w,d,h,limit,money:limit*500})}
+  if(stage()===47)by('limitInfo').textContent=limits(f)||'최대 '+usable(f)+'개를 쓸 수 있어요.'
+  save()
+ }
+ i.onchange=()=>{
+  if(!original)return
+  push(original);original=null;save();by('u50').disabled=false;by('r50').disabled=true
+  if(key==='kind')render()
+ }
+ el.append(i);host.append(el)
+}
+function fields(n){
+ let host=markup('<div class="fields"></div>'),input=(...args)=>field(host,...args)
+ if(n===46){
+  input('kind','제품 유형',preset.map(a=>a[0]));input('name','제품 이름');input('who','사용할 사람',null,true)
+  input('problem','어떤 점이 불편한가요?',null,true);input('need','필요한 기능',null,true)
+ }else if(n===47){
+  input('w','최대 가로','num');input('d','최대 깊이','num');input('h','최대 높이','num');input('limit','블록 한도','num');input('money','예산 (원) · 블록 한 개 500원','num',true);input('need','필요한 기능',null,true)
+  note(limits(S.form)||'추천 조건 · 최대 '+usable(S.form)+'개를 쓸 수 있어요.').id='limitInfo'
+ }else if(n===49){
+  questions.forEach((q,i)=>input('test'+i,q,['','예','아니요','다시 검토'],i===4))
+  input('reason','개선한 이유',null,true)
+ }else{
+  for(let [k,t] of [['grade','학년'],['class','반'],['number','번호'],['student','이름']])input(k,t+' (선택)')
+  input('reflection','활동 소감',null,true)
+ }
+ for(let i of host.querySelectorAll('input,select'))i.disabled=finished()
+ if(finished())addBtn(board,'기록 수정',()=>edit(()=>{for(let i=n;i<=50;i++)delete S.passed[i]}))
+}
+function layerBoard(n){
+ let z=(S.layer||1)-1,ref=exemplars[n-41],layer=v=>project3(v.filter(j=>xyz(j)[2]===z))[0],own=layer(S.v),target=ref?layer(ref):[]
+ let marks=ref&&S.hints>=3?diff3([own],[target])[0]:[]
+ const flat=(a,m=[])=>svgGrid(new Set(a.map(j=>j%6+','+Math.floor(j/6))),m.map(j=>({k:j%6+','+Math.floor(j/6),sign:own.includes(j)?'×':'＋'})))
+ let host=markup('<div class="pair"><figure>'+(ref?'예시 '+(z+1)+'층'+flat(target):'현재 모형<img src="'+thumb(S.v)+'">')+'</figure><figure class="hot">✎ 내 '+(z+1)+'층'+flat(own,marks)+'</figure></div>')
+ host.lastChild.onclick=e=>{
+  if(!editable50()||!e.target.dataset.cell)return
+  let [x,y]=e.target.dataset.cell.split(',').map(Number)
+  edit(()=>{S.v=toggle(S.v,x+6*(5-y)+36*z)})
+ }
+}
+function productUI(n){
+ by('sideTitle').textContent=n===0?'내 작품':n<=45?'참고 모형':n===46?'사용자와 기능':n===47?'추천 조건 바꾸기':n===48?'시제품 검토':n===49?'개선 전과 후':'발표 준비'
+ if(n&&n<=45){
+  let a=exemplars[n-41]
+  markup('<img class="ref" alt="제품 참고 그림" src="'+thumb(a)+'">')
+  note(info50[n-41]);layerBoard(n)
+ }else if(n===46||n===47||n===50){
+  fields(n)
+  if(n===50){note('정보는 현재 브라우저에만 저장돼요. 제출할 파일에는 입력한 정보가 포함돼요.');reportBtns(board)}
+  if(n===46)note('제품 유형을 고르면 다음 단계의 크기와 비용이 추천돼요.')
+  return
+ }else if(n===49){
+  if(S.first){markup(pair(S.first,S.v,'처음 · '+stat(S.first),'지금 · '+stat(S.v)));note(compareWords(S.v,S.first)+' · 주황색은 서로 다른 블록이에요.')}
+  if(S.layer)layerBoard(n)
+  fields(n)
+ }else layerBoard(n)
+ if(n===48||n===49){
+  note('목표 · '+S.form.need+' / '+metrics(S.v).join('   '),!!designIssue(S.v))
+  if(n===48)note('기능과 실제 강도는 직접 시험하세요. 여기서는 크기·개수·비용과 바닥 연결만 확인해요.')
+ }
+ markup('<h3>내 작품 · 전체 도면</h3>'+trio(project3(S.v)))
+ if(!finished()&&n!==49)note('윗면이나 옆면을 누르세요. 층 선택 후 ✎ 칸을 누르면 하나씩 놓거나 뺄 수 있어요.')
+}
+function showExample(n){
+ let v=n<=45?exemplars[n-41]:exemplars[1]
+ by('choices').insertAdjacentHTML('beforeend','<p>'+(n<=45?info50[n-41]:'예시 · 책상이 어지러운 친구를 위한 연필꽂이. 바닥을 막고 벽을 높인 뒤 연필이 잘 들어가는지 확인해요. 다른 아이디어도 좋아요.')+'</p><img src="'+thumb(v)+'">'+trio(project3(v)))
+}
+
+// Render the same A4 sheet for download and printing, with local Korean fonts.
+function sheet(){
+ const c=document.createElement('canvas');c.width=1488;c.height=2105
+ const g=c.getContext('2d'),v=S.v,f=S.form,u=S.first||v
+ g.fillStyle='white';g.fillRect(0,0,c.width,c.height)
+ function text(s,x,y,size=28,color='#153848',width=1310){
+  g.font='600 '+size+'px "Malgun Gothic",sans-serif';g.fillStyle=color;g.fillText(s,x,y,width)
+ }
+ function line(y){g.fillStyle='#c7deda';g.fillRect(76,y,1336,2)}
+ function heading(s,y){text(s,76,y,32,'#007469')}
+ function art(v,x,y,w,h,opt={},mark=[]){
+  let a=document.createElement('canvas');a.width=w;a.height=h;picture(a,v,opt,mark);g.drawImage(a,x,y)
+ }
+ g.fillStyle='#006f64';g.fillRect(0,0,c.width,24)
+ heading('기술   /   제품 설계 보고서',94)
+ text([['grade','학년'],['class','반'],['number','번'],['student','']].map(([k,t])=>f[k]?f[k]+t:'').join('  '),780,94,27,'#46696c',620)
+ text(f.name||'나의 입체 작품',76,173,55)
+ text('사용자   '+(f.who||'—'),76,232)
+ text('문제   '+(f.problem||'—'),76,279)
+ text('기능   '+(f.need||'—'),76,326)
+ if(f.w)text('조건   가로·깊이·높이 '+[f.w,f.d,f.h].join(' × ')+' 이내    /    '+f.limit+'개 이내    /    예산 '+cash(f.money),76,373)
+ line(405);heading('01    최종 모형',460)
+ text('등각투상도',650,460,30);text('사투상도',1060,460,30)
+ art(v,68,478,490,380);art(v,560,478,410,380,{style:'iso'});art(v,984,478,410,380,{style:'ob'})
+ text('최종 크기   '+dims(v).join(' × ')+'      블록   '+v.length+'개      재료비   '+cash(v.length*500)+'   (한 개 500원)',76,916)
+ line(950);heading('02    세 방향 도면',1005)
+ project3(v).forEach((plane,i)=>{
+  let x=95+i*451;text(['위 · 평면도','앞 · 정면도','오른쪽 · 우측면도'][i],x,1060,26)
+  for(let j of cells){
+   let l=x+j%6*56,t=1085+Math.floor(j/6)*56
+   g.fillStyle=plane.includes(j)?'#62d6b9':'#f7fbfb';g.fillRect(l,t,56,56);g.strokeStyle='#87a4ac';g.lineWidth=2;g.strokeRect(l,t,56,56)
+  }
+ })
+ line(1460);heading('03    개선 전후',1512)
+ art(u,82,1526,330,245,{},u.filter(j=>!v.includes(j)));art(v,435,1526,330,245,{},v.filter(j=>!u.includes(j)))
+ text('처음    '+stat(u),810,1590,26);text('개선    '+stat(v),810,1645,26)
+ text(compareWords(v,u),810,1705,28,'#007469')
+ text('처음',213,1792,24);text('개선',564,1792,24)
+ text('바꾼 이유    '+(f.reason||'—'),76,1850)
+ text('활동 소감    '+(f.reflection||'—'),76,1914)
+ line(1970);text('쌓기나무 실험실    /    크기는 블록 한 칸 기준입니다. 실제 강도는 별도 시험이 필요합니다.',76,2025,23,'#52747c')
+ return c
+}
+function pdfSheet(c){
+ let image=atob(c.toDataURL('image/jpeg',.96).split(',')[1])
+ let pdf='%PDF-1.4\n',offset=[0]
+ function obj(s){offset.push(pdf.length);pdf+=(offset.length-1)+' 0 obj\n'+s+'\nendobj\n'}
+ obj('<< /Type /Catalog /Pages 2 0 R >>')
+ obj('<< /Type /Pages /Kids [3 0 R] /Count 1 >>')
+ obj('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Sheet 4 0 R >> >> /Contents 5 0 R >>')
+ obj('<< /Type /XObject /Subtype /Image /Width '+c.width+' /Height '+c.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+image.length+' >>\nstream\n'+image+'\nendstream')
+ let code='q 595.28 0 0 841.89 0 0 cm /Sheet Do Q'
+ obj('<< /Length '+code.length+' >>\nstream\n'+code+'\nendstream')
+ let start=pdf.length
+ pdf+='xref\n0 6\n0000000000 65535 f \n'+offset.slice(1).map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF'
+ return new Blob([Uint8Array.from(pdf,x=>x.charCodeAt(0))],{type:'application/pdf'})
+}
+function saveBlob(blob,ext){
+ let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='쌓기나무-설계.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}
+function reportBtns(host){
+ let wrap=document.createElement('div');wrap.className='tools';host.append(wrap)
+ addBtn(wrap,'PNG 저장',()=>sheet().toBlob(b=>saveBlob(b,'png')))
+ addBtn(wrap,'PDF 저장',()=>saveBlob(pdfSheet(sheet()),'pdf'),undefined,'primary')
+ addBtn(wrap,'인쇄',async()=>{let img=new Image();img.src=sheet().toDataURL();await img.decode();by('print50').replaceChildren(img);window.print()})
+ addBtn(wrap,'작품 파일 저장',()=>saveBlob(new Blob([JSON.stringify({cubeLab:1,project:onProject(),v:S.v,first:S.first,form:S.form,passed:S.passed,step:stage()})],{type:'application/json'}),'json'))
+ addBtn(wrap,'작품 열기',()=>by('load50').click())
+ addBtn(wrap,'보고서 미리보기',()=>{dialog.close();box('A4 보고서','<img alt="제품 설계 보고서" src="'+sheet().toDataURL()+'">')})
+}
+function manage(){
+ box('작품 관리','<p>저장한 파일은 다른 기기에서도 열 수 있어요. 입력한 이름이 있다면 파일에 함께 들어가요.</p>')
+ reportBtns(by('choices'))
+ if(onProject())choice('새 프로젝트 시작',()=>{box('46~50단계를 새로 시작할까요?','<p>지금 작품은 실행 취소로 복구할 수 있어요.</p>');choice('취소',()=>{});choice('새로 시작',()=>{go(45);edit(()=>put(initLab(46)))})})
+}
+function importState(a){
+ const valid=v=>Array.isArray(v)&&v.length<=216&&new Set(v).size===v.length&&v.every(j=>Number.isInteger(j)&&j>=0&&j<216)
+ if(a.cubeLab!==1||!valid(a.v)||a.first&&!valid(a.first)||a.project&&(!Number.isInteger(a.step)||a.step<46||a.step>50))throw Error()
+ const s=initLab(a.project?46:0);s.v=a.v.slice().sort((a,b)=>a-b)
+ if(a.first)s.first=a.first.slice().sort((a,b)=>a-b)
+ if(a.project){
+  for(let k of ['name','problem','who','kind','need','reason','reflection','grade','class','number','student',...range(5).map(i=>'test'+i)]){
+   if(typeof a.form?.[k]==='string')s.form[k]=a.form[k].slice(0,64)
+  }
+  for(let k of ['w','h','d','limit','money'])if(Number.isSafeInteger(a.form?.[k]))s.form[k]=a.form[k]
+  if(a.passed?.[46]&&s.form.name&&s.form.need&&s.form.who&&s.form.problem)s.passed[46]=true
+  if(a.passed?.[47]&&s.passed[46]&&!limits(s.form))s.passed[47]=true
+  if(a.passed?.[48]&&s.passed[47]&&s.first?.length)s.passed[48]=true
+  if(a.passed?.[49]&&s.passed[48]&&s.form.reason&&!eq(s.first,s.v))s.passed[49]=true
+ }
+ return s
+}
+by('load50').onchange=async e=>{
+ const file=e.target.files[0];e.target.value='';if(!file)return
+ dialog.close()
+ try{
+  if(file.size>100000)throw Error()
+  let a=JSON.parse(await file.text()),s=importState(a)
+  box('작품을 열까요?','<p>블록 '+s.v.length+'개예요. 현재 내용은 실행 취소로 복구할 수 있어요.</p>')
+  choice('취소',()=>{});choice('작품 불러오기',()=>{go(a.project?a.step-1:-1);edit(()=>put(s))})
+ }catch{box('파일을 읽지 못했어요','<p>쌓기나무에서 저장한 JSON 작품 파일을 선택하세요.</p>')}
+}
+function results50(){
+ box('학습 성과 · '+completed.length+' / 50','<p>'+esc(S.form.name)+' · '+stat(S.v)+'</p><img src="'+thumb(S.v)+'">'+topics.map(([a,b,t])=>'<p>'+(completed.filter(n=>n>=a&&n<b).length===b-a?'✓ ':'')+t+'　'+completed.filter(n=>n>=a&&n<b).length+' / '+(b-a)+'</p>').join(''))
+ reportBtns(by('choices'));choice('전체 단계 보기',menu)
+}
+
 new ResizeObserver(draw).observe(canvas)
 new ResizeObserver(()=>{if(compare())draw()}).observe(by('targetCanvas'))
 resume()
