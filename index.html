@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쌓기나무 실험실</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172e3b;--green:#007d70;--line:#dce5e8}
+body{margin:0;background:#f2f6f7;color:var(--ink);font:15px "Pretendard","Malgun Gothic",sans-serif;letter-spacing:-.04em}
+header,.row,button,.pill,nav,.group{display:flex;align-items:center;gap:8px}
+header,.between{justify-content:space-between}
+header{height:76px;background:white;border-bottom:1px solid var(--line);padding:0 3vw}
+h1,h2,h3,p{margin:0}
+h1{font-size:22px;letter-spacing:-.065em}
+h2{font-size:19px}
+h3{font-size:16px}
+button{background:white;border:1px solid var(--line);padding:0 13px;border-radius:10px;height:40px;cursor:pointer;justify-content:center;color:#385160;font:inherit;font-weight:600;letter-spacing:inherit;touch-action:manipulation}
+button:hover{background:#ebf6f4;color:var(--green)}
+button:disabled{opacity:.33;cursor:default}
+.icon{padding:0;width:40px}
+svg{display:block;flex-shrink:0}
+main{display:grid;grid-template-columns:1.35fr 1fr;gap:20px;margin:auto;padding:24px 3vw;height:calc(100dvh - 76px);min-height:586px;max-width:1800px}
+section{background:white;border-radius:20px;border:1px solid var(--line);box-shadow:0 3px 6px #203c4a04;position:relative;display:flex;flex-direction:column;padding:22px;min-width:0}
+#scene{background:radial-gradient(#dce5e8 .85px,transparent 1px) center/19px 19px,linear-gradient(white,#fafdfe);overflow:hidden}
+.pill{background:#dcf6ef;color:#006e62;border-radius:20px;padding:6px 11px;font-size:14px;font-weight:bold}
+.group{gap:0;border:1px solid var(--line);border-radius:11px;background:white}
+.group button,nav button,.eye{border:0}
+.group button+button{border-left:1px solid var(--line);border-top-left-radius:0;border-bottom-left-radius:0}
+#space{position:relative;flex:1;min-height:0}
+canvas{position:absolute;width:100%;height:100%;touch-action:none;cursor:crosshair}
+nav{align-self:center;background:white;border:1px solid var(--line);padding:6px;gap:4px;border-radius:16px;box-shadow:0 5px 16px #163a4912}
+nav button{height:46px;font-size:16px;padding:0 20px}
+nav button[aria-pressed=true],.primary{background:var(--green);color:white}
+#remove[aria-pressed=true]{background:#c84942}
+#tip{text-align:center;color:#526b79;font-size:14px;margin-top:13px;background:#fafdfedb}
+#zoom{position:absolute;bottom:14px;right:0;flex-direction:column}
+#zoom button+button{border-left:0;border-top:1px solid var(--line)}
+#views{display:grid;flex:1;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;margin-top:18px;min-height:0}
+article{border:1px solid var(--line);border-radius:15px;display:flex;flex-direction:column;padding:10px 13px 15px;min-width:0;min-height:0}
+article small{font-weight:500;color:#637987;font-size:13px;margin-left:6px}
+.eye{height:34px;width:34px;padding:0;color:#617684}
+.grid{flex:1;position:relative;margin-top:8px}
+.grid svg{position:absolute;width:100%;height:100%}
+.cover{position:absolute;inset:0;background:#f1f6f7;border-radius:8px;display:grid;place-items:center;color:#607582}
+.guide{background:#eef8f6;border-color:transparent;text-align:center;justify-content:center;align-items:center;color:#29685f;gap:10px;padding:10px}
+.guide svg{width:100%;height:62%;max-height:200px}
+.guide p{font-size:14px;line-height:1.55}
+#all{height:36px;font-size:14px}
+dialog{border:none;border-radius:20px;width:min(410px,92vw);padding:24px;color:inherit;box-shadow:0 18px 70px #112c3940}
+dialog::backdrop{background:#102e4059}
+dialog p{line-height:1.8;margin:14px 0}
+#choices button{width:100%;margin-top:10px;height:50px}
+#toast{position:absolute;left:50%;top:12%;transform:translateX(-50%);background:#193644;color:white;padding:10px 16px;border-radius:14px;white-space:nowrap;pointer-events:none}
+@media(max-width:1150px){main{grid-template-columns:1.15fr 1fr;padding:16px;gap:14px}section{padding:16px}article{padding:8px}article small{display:block;margin:0}#views{gap:8px}}
+@media(max-width:900px){main{display:flex;flex-direction:column;height:auto;padding:12px}#scene{height:clamp(470px,74dvh,680px)}#plans{height:min(108vw,740px);min-height:475px}header{height:62px}h1{font-size:18px}header button span{display:none}header button{padding:0 9px}nav button{padding:0 13px}}
+@media(max-width:520px){section{padding:12px;border-radius:14px}h2{font-size:16px}.pill{padding:5px 8px;font-size:12px}.icon{width:34px;height:36px}header .row{gap:5px}nav button{font-size:14px;padding:0 10px;gap:4px}#tip,.guide p{font-size:12px}h3{font-size:14px}#views{margin-top:10px}#zoom{bottom:0}#full{display:none}}
+#lesson{background:#edf9f6;border:1px solid #ccece3;padding:12px 15px;border-radius:15px;margin-bottom:12px}
+#lesson[hidden],body.learning #examples,body.learning #all,body.learning .eye,body.learning #clear,body.learning #undo,body.learning #redo,body.learning #scene>.between>.row:last-child,body.quiz nav,body.quiz #tip{display:none}
+#lesson button,#switch{height:34px;padding:0 10px;font-size:14px}
+#lesson b{font-size:17px}
+#lesson p{margin:8px 0 0;line-height:1.55;word-break:keep-all}
+#lesson .primary{background:#007d70;color:white}
+#steps{display:flex;gap:4px;margin:10px 0 0}
+#steps button{flex:1;padding:0;height:26px;font-size:13px;border:0;color:#526b79;border-radius:6px}
+#steps .passed{background:#c9eee4;color:#006756}
+#steps .current{background:var(--green);color:white;box-shadow:0 0 0 2px white}
+#answers{display:flex;gap:8px;margin-top:8px}
+#answers:empty{display:none}
+#answers button{flex:1}
+#lesson.done{background:#e2f8e9}
+#lesson.done p{color:#006149}
+#lesson .row{gap:5px}
+body.learning main{min-height:685px}
+body.learning #toast{top:48%}
+body.learning #scene{padding:16px}
+body.learning #tip{margin-top:7px}
+body.learning nav button{height:40px}
+@media(max-width:900px){body.learning #scene{height:max(580px,78dvh)}body.learning main{min-height:0}}
+@media(max-width:580px){#switch{font-size:12px;padding:0 6px}header h1{font-size:16px}header .row>svg{width:26px}header .row{gap:4px}body.learning #scene{padding:10px}#lesson{padding:10px}#lesson b{font-size:15px}#lesson p{font-size:14px}#lesson button{font-size:13px;padding:0 7px}#steps{gap:3px}#steps button{padding:0}#lesson .row{gap:4px}#examples{font-size:12px;padding:0 6px}}
+@media(max-width:365px){header .row>svg{display:none}#lesson b{font-size:13px}}
+[hidden]{display:none!important}
+#steps{display:grid;grid-template-columns:repeat(10,1fr)}
+#angles{display:flex;justify-content:center;gap:5px;margin:6px 0}
+#angles button{height:31px;padding:0 12px;font-size:13px}
+#feedback{font-size:14px;color:#22655f;margin-top:8px;line-height:1.5;word-break:keep-all}
+#feedback:empty{display:none}
+#check{height:36px}
+body.drawMode nav,body.drawMode #tip{display:none}
+body.drawMode .grid.edit rect{cursor:pointer;touch-action:manipulation}
+.grid.edit rect:hover{stroke:#007869;stroke-width:2}
+article:has(.edit){border-color:#47b8a4;background:#f4fffc}
+article:has(.edit) h3:before{content:'✎ ';color:var(--green)}
+body.learning.buildMode #scene>.between>.row:last-child,body.learning.buildMode #undo,body.learning.buildMode #redo{display:flex}
+body.learning main{min-height:650px} body.learning #scene{padding:12px} #steps{margin-top:7px} #lesson{padding:9px 12px;margin-bottom:8px}
+@media(max-width:900px){body.learning #scene{height:max(610px,80dvh)}body.learning #plans{min-height:540px}}
+@media(max-width:460px){#steps{gap:3px}#steps button{font-size:12px}#angles button{padding:0 9px}#feedback{font-size:13px}#lesson #title{font-size:14px}}
+body.projecting nav,body.projecting #tip{display:none}
+#projectPanel{flex:1;position:relative;background:#f2faf8;border-radius:16px;margin-top:12px;min-height:0}
+#axisLesson{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:6%;gap:16px}
+#axisLesson svg{width:100%;height:62%;font:bold 15px sans-serif;fill:#255951}
+#concept{line-height:1.75;color:#275951;word-break:keep-all}
+#targetCanvas{cursor:default;touch-action:auto}
+#viewTools{text-align:center}
+#readout{font-weight:bold;color:#006e62;background:#e6f7f3;border-radius:10px;padding:8px;white-space:pre}
+#sliders label{display:flex;align-items:center;gap:12px;justify-content:center;margin:8px auto;font-size:14px;font-weight:bold}
+#sliders input{width:58%;accent-color:#008673}
+#sliders output{width:58px}
+#turnTools{display:flex;gap:5px;justify-content:center;margin-top:8px}
+#turnTools button[aria-pressed=true]{color:white;background:#007d70}
+#turnTools button{padding:0 9px;font-size:14px}
+#steps button:nth-child(n+21){background:#e5f1fb;color:#225c86}
+#steps button.passed:nth-child(n+21){background:#c9eee4;color:#006756}
+#steps button.current:nth-child(n+21){background:#007d70;color:white}
+@media(max-width:900px){body.projecting #scene{height:max(630px,85dvh)}body.projecting #plans{min-height:430px;height:460px}#turnTools button{padding:0 6px;font-size:13px}}</style>
+<header>
+<div class="row"><svg width="38" height="40" viewBox="0 0 40 42"><path fill="#42d4b2" d="M20 1 38 11 20 21 2 11Z"/><path fill="#009887" d="M1 13 19 23V42L1 32Z"/><path fill="#005e5c" d="M39 13 21 23V42L39 32Z"/></svg><h1>쌓기나무 실험실</h1></div>
+<div class="row"><button id="switch">자유 만들기</button><button id="examples" data-i="blocks">예제 <span>불러오기</span></button><button id="help" data-i="help" aria-label="사용법"><span>사용법</span></button><button class="icon" id="full" title="전체 화면" data-i="full"></button></div>
+</header>
+<main>
+<section id="scene"><div id="lesson"><div class="row between"><b id="title"></b><div class="row"><button id="again" title="이 단계 다시 하기">다시</button><button class="primary" id="next"></button></div></div><div id="steps"></div><p id="task"></p><div id="answers"></div></div>
+<div class="row between"><div class="row"><h2>입체 모형</h2><div class="pill" data-i="cube" id="count"></div></div>
+<div class="row"><div class="group"><button class="icon" id="undo" data-i="undo" title="실행 취소"></button><button class="icon" id="redo" data-i="redo" title="다시 실행"></button></div><button id="clear" class="icon" data-i="trash" title="모두 지우기"></button></div></div>
+<div id="angles" hidden><button>위</button><button>앞</button><button>오른쪽</button><button>입체</button></div><div id="space"><canvas aria-label="쌓기나무 만들기"></canvas><div class="group" id="zoom"><button class="icon" data-i="plus" id="bigger" title="확대"></button><button class="icon" data-i="minus" id="smaller" title="축소"></button><button class="icon" data-i="home" id="home" title="처음 시점으로"></button></div></div>
+<div id="viewTools" hidden><div id="readout"></div><div id="sliders"></div><div id="turnTools"><button id="isoPick">등각투상</button><button id="obPick">사투상</button><button id="turnLeft">↶ 90°</button><button id="turnRight">↷ 90°</button></div></div><nav><button data-i="plus" id="add">쌓기</button><button data-i="erase" id="remove">지우기</button><button data-i="rotate" id="rotate">돌리기</button></nav>
+<p id="tip"></p><div hidden id="toast" role="status"></div>
+</section>
+<section id="plans"><div class="row between"><h2>세 방향에서 본 모습</h2><button hidden id="check" class="primary">채점</button><button id="all"></button></div>
+<p id="feedback" aria-live="polite"></p><div id="projectPanel" hidden>
+<canvas id="targetCanvas" aria-label="목표 입체 그림"></canvas>
+<div id="axisLesson">
+<svg viewBox="0 0 320 214" role="img" aria-label="투상법 기준선">
+<g fill="none" stroke="#92a9ad" stroke-dasharray="4 4"><path d="M15 111H305"/></g>
+<g id="isoAxis"><path d="M160 12V111L52 173M160 111L268 173" stroke="#008673" stroke-width="4" fill="none"/><path d="M100 111Q100 128 108 141M220 111Q220 128 212 141" fill="none" stroke="#d28214" stroke-width="2"/><text x="64" y="134">30°</text><text x="232" y="134">30°</text><text x="177" y="80">120°</text><text x="31" y="196">가로</text><text x="248" y="196">깊이</text><text x="172" y="25">높이</text></g>
+<g id="obAxis"><path d="M114 111H16M114 111V13" stroke="#008673" stroke-width="4" fill="none"/><path d="M114 111L184 41" stroke="#d28214" stroke-width="4"/><path d="M166 111Q166 90 151 74" stroke="#d28214" fill="none" stroke-width="2"/><text x="178" y="94">45°</text><text x="195" y="42">깊이 방향</text><text x="21" y="135">가로</text><text x="69" y="28">높이</text><text x="90" y="184">정면은 직각 유지</text></g>
+</svg><p id="concept"></p></div></div><div id="views"></div></section>
+</main>
+<dialog><div class="row between"><h2 id="heading"></h2><button class="icon" data-i="close" id="close" aria-label="닫기"></button></div><div id="choices"></div></dialog>
+<script>
+const $=s=>document.querySelector(s), by=id=>$('#'+id)
+const paths={
+cube:'M12 2 21 7v10l-9 5-9-5V7Z M3 7l9 5 9-5M12 12v10',
+blocks:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 5 2q-2 1-2 3M12 17v.2',
+full:'M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6',
+undo:'M9 5 3 11l6 6M3 11h11q7 0 7 8',
+redo:'M15 5l6 6-6 6M21 11H10q-7 0-7 8',
+trash:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7',
+plus:'M4 12h16M12 4v16',minus:'M4 12h16',close:'M5 5l14 14M5 19 19 5',
+home:'M3 11 12 3l9 8v10h-6v-7H9v7H3Z',
+erase:'M3 13 14 2l8 8-11 11H8l-5-5Z M7 9l8 8M10 21h11',
+rotate:'M3 12a9 9 0 1 1 3 7M3 5v7h7',
+eye:'M2 12Q12 -3 22 12Q12 27 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+hide:'M3 3l18 18M9 5Q16 3 22 12l-3 4M5 8l-3 4q6 9 14 6'
+}
+function icon(k,n=19){return '<svg aria-hidden="true" width="'+n+'" height="'+n+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'}
+document.querySelectorAll('[data-i]').forEach(e=>e.insertAdjacentHTML('afterbegin',icon(e.dataset.i)))
+const names=['위','앞','오른쪽'],hidden=[false,false,false]
+const guide=`<article class="guide"><svg viewBox="0 0 190 156" fill="none" stroke="#14685f" stroke-linejoin="round" stroke-width="1.6">
+<path fill="#9cf1d8" d="M95 44 138 66 95 89 52 66Z"/><path fill="#39c5ac" d="M52 66 95 89V137L52 114Z"/><path fill="#078d81" d="M138 66 95 89V137L138 114Z"/>
+<path d="M95 21V39m-5-6 5 6 5-6M21 118l24-14-9-1m9 1-3 9M169 118l-24-14 9-1m-9 1 3 9" stroke-width="2.5" stroke-linecap="round"/>
+<g fill="#185951" stroke="none" font-size="15" font-weight="bold" text-anchor="middle"><text x="95" y="15">위</text><text x="20" y="137">앞</text><text x="165" y="137">오른쪽</text></g></svg><p>화살표 방향에서<br>바라본 모습이에요.</p></article>`
+names.forEach((name,i)=>{
+by('views').insertAdjacentHTML('beforeend',`<article><div class="row between"><h3>${name}에서 <small>${['평면도','정면도','우측면도'][i]}</small></h3><button class="eye" id="eye${i}"></button></div><div class="grid" id="grid${i}"></div></article>`+(i===0?guide:''))
+by('eye'+i).onclick=()=>{hidden[i]=!hidden[i];plans()}
+})
+by('all').onclick=()=>{hidden.fill(!hidden.every(Boolean));plans()}
+function plans(){
+by('all').innerHTML=hidden.every(Boolean)?icon('eye')+'모두 보기':icon('hide')+'모두 가리기'
+names.forEach((name,i)=>{
+const btn=by('eye'+i)
+btn.title=name+'에서 본 모습 '+(hidden[i]?'보기':'가리기')
+btn.innerHTML=icon(hidden[i]?'hide':'eye')
+let cells=new Set()
+heights.forEach((h,j)=>{let x=j%6,y=Math.floor(j/6);for(let z=0;z<h;z++)cells.add([i===2?y:x,i===0?5-y:5-z].join(','))})
+const editable=drawing()&&data()[5].includes(i)
+const grid=by('grid'+i)
+grid.classList.toggle('edit',editable&&!done)
+if(editable)cells=ink[i]
+let goalCells=new Set()
+if(building()||(editable&&checked))goalCells=viewOf(data()[7],i)
+function shade(k){
+if(cells.has(k))return (building()||editable&&checked)&&!goalCells.has(k)?'#ff9891':'#49cfb5'
+return '#fafcfc'
+}
+if(level===9&&!done)target().forEach((n,j)=>{for(let z=0;z<n;z++)goalCells.add([i===2?Math.floor(j/6):j%6,i===0?5-Math.floor(j/6):5-z].join(','))})
+let svg='<svg viewBox="-1 -1 182 182" role="img" aria-label="'+name+'에서 본 모습">'
+for(let j=0;j<36;j++){let x=j%6,y=Math.floor(j/6);svg+=`<rect data-cell="${x},${y}" x="${x*30}" y="${y*30}" width="30" height="30" fill="${shade(x+','+y)}" stroke="#9eb3ba" stroke-width="1"/>`}
+for(let key of goalCells)if(!cells.has(key)){let [x,y]=key.split(',');svg+='<rect x="'+(x*30+2)+'" y="'+(y*30+2)+'" width="26" height="26" fill="#fff5c9" pointer-events="none" stroke="#dc9500" stroke-width="2"/>'}
+grid.onclick=e=>{if(e.target.dataset.cell)toggleCell(i,e.target.dataset.cell)}
+by('grid'+i).innerHTML=hidden[i]?'<div class="cover" >'+(quiz()?'몇 칸일까요?':'가려짐')+'</div>':svg+'</svg>'
+})
+}
+const samples={
+'계단 모형':['000000','011100','012210','013210','000000','000000'],
+'ㄴ자 모형':['000000','022110','020000','010000','010000','000000'],
+'피라미드':['000000','011110','012210','012210','011110','000000'],
+'두 탑':['000000','000000','041130','021120','000000','000000'],
+'빈 바닥':['0'.repeat(36)]}
+const sample=k=>samples[k].join('').split('').map(Number)
+let heights=sample('계단 모형'),past=[],future=[],mode='add',yaw=.68,pitch=.55,zoom=1,hover=-1,drag,timer
+const canvas=$('canvas'),ctx=canvas.getContext('2d')
+let hits=[]
+function draw(){paint(canvas,ctx,heights,yaw,pitch,projection()&&ob,slant,depth,zoom,hits,false)}
+function paint(canvas,ctx,heights,yaw,pitch,ob,slant,depth,zoom,hits,reference){
+let w=canvas.clientWidth,h=canvas.clientHeight,r=devicePixelRatio||1
+canvas.width=Math.round(w*r);canvas.height=Math.round(h*r);ctx.scale(r,r)
+let c=Math.cos(yaw),s=Math.sin(yaw),u=Math.sin(pitch),v=Math.cos(pitch)
+if(ob){c=1;s=depth*Math.cos(slant*rad)}
+const project=([x,y,z])=>ob?[(x-3)+(y-3)*s,-(y-3)*depth*Math.sin(slant*rad)-z]:[(x-3)*c+(y-3)*s,((x-3)*s-(y-3)*c)*u-z*v]
+let ground=(x,y,z=0)=>[[x,y,z],[x+1,y,z],[x+1,y+1,z],[x,y+1,z]]
+let points=ground(0,0).map(([x,y])=>project([6*x,6*y,0]))
+heights.forEach((z,j)=>{if(z)points.push(...ground(j%6,Math.floor(j/6),z).map(project))})
+let top=Math.min(...points.map(p=>p[1])),bottom=Math.max(...points.map(p=>p[1]))
+let scale=zoom*Math.min((w-50)/(ob?Math.max(8.5,6*(1+s)):8.5),(h-48)/(bottom-top),w/7.8)
+function screen(p){let [x,y]=project(p);return [w/2+x*scale,h/2+(y-(top+bottom)/2)*scale]}
+hits.length=0
+function poly(vertices,color,line,j,weight=1){
+let path=new Path2D()
+vertices.forEach((p,i)=>path[i?'lineTo':'moveTo'](...screen(p)));path.closePath()
+ctx.fillStyle=color;ctx.fill(path);ctx.lineJoin='round';ctx.lineWidth=weight;ctx.strokeStyle=line;ctx.stroke(path)
+if(j!=null)hits.push([path,j])
+}
+ctx.shadowColor='#204a5d25';ctx.shadowBlur=15;ctx.shadowOffsetY=9
+poly([[0,0,0],[6,0,0],[6,6,0],[0,6,0]],'#fff','#95adb7')
+ctx.shadowColor='transparent'
+for(let j=0;j<36;j++){
+let x=j%6,y=Math.floor(j/6)
+poly(ground(x,y),hover===j&&mode==='add'?'#b8f5de':(x+y)%2?'#f5f9fa':'#fff','#9fb5bd',j)
+}
+function label(p,t){
+let [x,y]=screen(p)
+ctx.font='bold 14px Malgun Gothic, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle'
+ctx.fillStyle='#496878';ctx.fillText(t,x,y)
+}
+if(pitch>.04&&!compare()&&!projection()){label([3,-.55,0],'앞');label([6.65,3,0],'오른쪽')}
+if(level===9&&!done&&!hint)for(let j of [13,14,15])if(!heights[j])poly(ground(j%6,2),'#fff2b0','#d49400',j,2)
+let order=heights.map((_,j)=>j).sort((a,b)=>(a%6-b%6)*s-(Math.floor(a/6)-Math.floor(b/6))*c)
+for(let j of order){
+let x=j%6,y=Math.floor(j/6),X=x+(s>=0?1:0),Y=y+(c>=0?0:1)
+let active=!reference&&hover===j,red=active&&mode==='remove'
+for(let z=0;z<heights[j];z++){
+let mark=red&&z===heights[j]-1
+const face=(pts,fill)=>poly(pts,mark?'#fca6a0':fill,mark?'#ac413d':'#116f67',j,1.35)
+face([[X,y,z],[X,y+1,z],[X,y+1,z+1],[X,y,z+1]],'#119b90')
+face([[x,Y,z],[x+1,Y,z],[x+1,Y,z+1],[x,Y,z+1]],'#40cbb0')
+if(z===heights[j]-1)face(ground(x,y,z+1),active?'#ceffe5':'#96f1d7')
+}
+}
+let j=needed()
+if(j>=0){
+let [x,y]=screen([j%6+.5,Math.floor(j/6)+.5,heights[j]])
+let radius=Math.max(11,Math.min(17,scale*.32))
+let circle=new Path2D();circle.arc(x,y,radius,0,Math.PI*2)
+ctx.fillStyle='#ffcf43';ctx.fill(circle);ctx.strokeStyle='#956000';ctx.lineWidth=1.5;ctx.stroke(circle)
+ctx.fillStyle='#553a00';ctx.font='bold '+radius*1.6+'px Arial';ctx.fillText(level===3?'−':'+',x,y+1)
+hits.push([circle,j])
+}
+
+}
+function hit(e){
+let b=canvas.getBoundingClientRect()
+ctx.save();ctx.resetTransform()
+let found=-1
+for(let k=hits.length-1;k>=0;k--)if(ctx.isPointInPath(hits[k][0],e.clientX-b.left,e.clientY-b.top)){found=hits[k][1];break}
+ctx.restore();return found
+}
+function refresh(){
+by('undo').disabled=!past.length;by('redo').disabled=!future.length
+let n=heights.reduce((a,b)=>a+b,0)
+by('count').innerHTML=icon('cube',16)+n+'개';by('clear').disabled=!n
+if(level===-1)try{localStorage.setItem('cubeLab.v1',JSON.stringify(heights))}catch{}
+hover=-1;plans();draw();if(building()&&!done){by('feedback').textContent='노랑은 채울 칸, 초록은 맞는 칸, 빨강은 넘친 칸이에요.';validate()}
+}
+function change(next){
+past.push(heights);if(past.length>200)past.shift()
+future=[];heights=next;refresh()
+}
+function toast(msg){
+clearTimeout(timer);by('toast').textContent=msg;by('toast').hidden=false
+timer=setTimeout(()=>by('toast').hidden=true,1800)
+}
+by('undo').onclick=()=>{if(past.length){future.push(heights);heights=past.pop();refresh()}}
+by('redo').onclick=()=>{if(future.length){past.push(heights);heights=future.pop();refresh()}}
+by('clear').onclick=()=>{change(Array(36).fill(0));selectMode('add')}
+function selectMode(m){
+mode=m
+for(let k of ['add','remove','rotate'])by(k).setAttribute('aria-pressed',k===m)
+by('tip').textContent={add:'칸을 누르면 하나씩 쌓여요. 화면을 끌면 돌아가요.',remove:'누른 기둥에서 맨 위 블록 하나가 사라져요.',rotate:'화면을 좌우 또는 위아래로 끌어 보세요.'}[m]
+canvas.style.cursor=m==='rotate'?'grab':'crosshair'
+hover=-1;draw()
+}
+for(let k of ['add','remove','rotate'])by(k).onclick=()=>selectMode(k)
+by('home').onclick=()=>{if(projection()){if(!done)setupView();return}yaw=.68;pitch=.55;zoom=1;draw()}
+by('bigger').onclick=()=>{zoom=Math.min(1.7,zoom+.15);draw()}
+by('smaller').onclick=()=>{zoom=Math.max(.55,zoom-.15);draw()}
+canvas.onpointerdown=e=>{
+if(drag||e.button!==0)return
+canvas.setPointerCapture(e.pointerId)
+drag={id:e.pointerId,x:e.clientX,y:e.clientY,yaw,pitch,rot,tilt,slant,depth,j:hit(e)}
+}
+canvas.onpointermove=e=>{
+if(!drag){
+let j=mode==='rotate'?-1:hit(e)
+if(hover!==j){hover=j;draw()}
+return
+}
+if(e.pointerId!==drag.id)return
+let dx=e.clientX-drag.x,dy=e.clientY-drag.y
+if(drag.moved||Math.hypot(dx,dy)>6){
+drag.moved=true;hover=-1;if(projection()){if(!compare())adjustView(drag.rot+dx*.32,drag.tilt+dy*.32,drag.slant-dy*.35,drag.depth*100+dx*.35);return}yaw=drag.yaw-dx*.012;pitch=Math.max(.06,Math.min(Math.PI/2,drag.pitch+dy*.009));draw()
+}
+}
+canvas.onpointerup=e=>{
+if(!drag||drag.id!==e.pointerId)return
+if(projection()){if(compare()&&Math.abs(e.clientX-drag.x)>24)turnBy(e.clientX<drag.x?1:-1);drag=null;return}
+let {moved,j,yaw:dragYaw}=drag;drag=null
+if(level===4&&moved&&!done&&Math.abs(yaw-dragYaw)>.28){finish();return}
+if(moved||mode==='rotate'||j<0)return
+if(level>=0)return editLesson(j)
+if(mode==='add'&&heights[j]===6)return toast('한 칸에 6층까지 쌓을 수 있어요.')
+if(mode==='remove'&&!heights[j])return
+let next=heights.slice();next[j]+=mode==='add'?1:-1;change(next)
+}
+canvas.onlostpointercapture=e=>{if(drag?.id===e.pointerId)drag=null}
+canvas.onpointerleave=()=>{hover=-1;draw()}
+const dialog=$('dialog')
+function openBox(title,content){
+by('heading').textContent=title;by('choices').innerHTML=content;dialog.showModal()
+}
+by('close').onclick=()=>dialog.close()
+by('examples').onclick=()=>{
+openBox('예제 불러오기','<p>모형을 바꾼 뒤에도 실행 취소로 돌아갈 수 있어요.</p>')
+for(let k of Object.keys(samples)){
+let b=document.createElement('button');b.textContent=k
+b.onclick=()=>{change(sample(k));by('home').click();selectMode('add');dialog.close()}
+by('choices').append(b)
+}
+}
+by('help').onclick=()=>openBox('사용법',`<p><b>쌓기와 지우기</b><br>가로와 세로가 각각 6칸인 바닥에 6층까지 쌓을 수 있어요. 기둥의 어느 면을 눌러도 맨 위 블록이 바뀌어요.</p>
+<p><b>돌려 보기</b><br>화면을 끌어 모형을 돌려 보세요. 집 모양 버튼을 누르면 처음 방향과 크기로 돌아와요.</p>
+<p><b>세 방향에서 보기</b><br>평면도는 위에서, 정면도는 앞에서, 우측면도는 오른쪽에서 본 그림이에요. 그 방향에서 블록이 보이는 칸에 색을 칠해요.</p>
+<p><b>11~15단계</b><br>목표 그림에 맞춰 모형을 쌓으세요. 위 버튼을 누르면 가려진 칸에 쌓기 쉬워요. 앞과 오른쪽 버튼은 바닥도 보이도록 살짝 기울여 보여 줘요. 세 그림이 같으면 다른 모형도 정답이에요. 15단계에서는 블록 수도 확인해요.</p><p><b>16~20단계</b><br>모형을 돌려 보고 연필 표시가 있는 격자를 누르세요. 다시 누르면 지워져요. 채점 후 노란 칸은 채우고 빨간 칸은 지우세요.</p><p><b>21~26단계</b><br>등각투상에서는 화면에 그려지는 두 바닥선이 수평선과 각각 30°를 이뤄요. 이때 보는 방향은 좌우 45°, 위아래 약 35.26°예요. 사투상에서는 정면을 유지하며 깊이 선을 조절해요. <a target="_blank" rel="noopener" href="https://cmra.rec.ri.cmu.edu/products/vex_easy_c/curriculum/engineering_101/planning_project/background/pictorial_sketching/pictorial_sketching.pdf">투상법 참고 자료</a></p><p><b>자유 만들기 수업 활동</b><br>눈 모양을 눌러 그림을 가려 보세요. 종이에 예상한 모습을 그린 뒤 다시 눌러 비교해 보세요.</p><p>활동 참고 자료 · <a target="_blank" rel="noopener" href="https://www.fi.uu.nl/toepassingen/02015/toepassing_wisweb.xml.language%3Den.view%3Dbackground.html">위트레흐트대</a> · <a target="_blank" rel="noopener" href="https://www.mathlearningcenter.org/sites/default/files/documents/sample_materials/nc5-tg-2oct.pdf#page=59">수학학습센터</a></p>`)
+if(!document.fullscreenEnabled)by('full').style.display='none'
+by('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{toast('전체 화면을 열 수 없어요.')}}
+document.onkeydown=e=>{
+if(level>=0||dialog.open||!(e.ctrlKey||e.metaKey))return
+let k=e.key.toLowerCase()
+if(['z','y'].includes(k)){e.preventDefault();by(k==='y'||e.shiftKey?'redo':'undo').click()}
+}
+try{let a=JSON.parse(localStorage.getItem('cubeLab.v1'));if(Array.isArray(a)&&a.length===36&&a.every(n=>Number.isInteger(n)&&n>=0&&n<=6))heights=a}catch{}
+const lessons=[
+['첫 블록 놓기','노란색 + 표시를 눌러 블록 한 개를 놓아 보세요.','첫 블록을 놓았어요. 세 그림에 한 칸씩 색이 생겼어요.',[],[14]],
+['두 층 쌓기','블록 윗면의 + 표시를 눌러 2층으로 만들어 보세요.','위에서는 한 칸, 앞에서는 두 칸이 보여요.',[14],[14,14]],
+['옆으로 늘리기','노란색 + 표시를 눌러 오른쪽에 블록을 하나 놓으세요.','앞에서 보면 낮은 계단 모양이에요.',[14,14],[14,14,15]],
+['한 개 지우기','아래에서 지우기를 고른 뒤 높은 기둥을 눌러 두 기둥의 높이를 맞추세요.','높이가 같아졌어요. 위에서 본 모양은 그대로예요.',[14,14,15],[14,15]],
+['돌려 보기','모형 위에서 손가락이나 마우스를 누른 채 옆으로 끌어 보세요.','모형을 돌려도 세 그림의 기준 방향은 그대로예요.',[14,14,15,20]],
+['위에서 보기','블록 세 개를 한 줄로 높이 쌓았어요. 위에서 보면 몇 칸일까요?','위에서는 맨 위 블록만 보여서 한 칸이에요.',[14,14,14],null,1,'위에서 아래로 내려다보면 블록이 겹쳐요.'],
+['앞에서 보기','앞쪽에 블록 두 개, 뒤쪽에 한 개가 있어요. 앞에서 보면 몇 칸일까요?','뒤쪽 블록이 앞쪽 블록에 가려져 두 칸만 보여요.',[14,15,20],null,2,'앞쪽 두 블록 뒤에 숨은 블록을 찾아보세요.'],
+['오른쪽에서 보기','앞쪽은 2층, 뒤쪽은 1층이에요. 오른쪽에서 보면 모두 몇 칸일까요?','앞쪽 두 칸과 뒤쪽 한 칸이 모두 보여요.',[14,14,20],null,3,'오른쪽에서는 앞쪽과 뒤쪽 기둥이 나란히 보여요.'],
+['ㄴ자 만들기','+ 표시를 따라 세 개를 놓으세요. 위에서 본 그림이 ㄴ자가 되도록 만들어 보세요.','위에서 보면 ㄴ자, 앞과 오른쪽에서 보면 두 칸씩 보여요.',[],[20,14,15]],
+['계단 완성하기','노란 테두리가 목표예요. 왼쪽부터 3층, 2층, 1층으로 쌓아 보세요.','계단을 완성했어요! 이제 세 그림을 보고 모형을 만들어 봐요.',[],[13,14,15,13,14,13]]
+]
+let level=0,done=false,hint=false,completed=[],freeState
+function blocks(ids){const a=Array(36).fill(0);for(let j of ids)a[j]++;return a}
+function data(){return lessons[level]}
+function quiz(){return level>=5&&level<=7}
+function target(){return blocks(data()[4]||[])}
+function needed(){
+if(level<0||done||!data()[4]||(level===9&&!hint))return -1
+let goal=target()
+if(level===3)return 14
+return data()[4].find(j=>heights[j]<goal[j])??-1
+}
+function remember(){
+try{localStorage.setItem('cubeLab.lesson1',JSON.stringify({level,completed}))}catch{}
+}
+// Rows run from front to back. Each digit gives the height of one stack.
+const puzzles=[
+['꺾인 계단','000000 032100 010000 000000 000000 000000',[],'앞 그림의 가장 높은 기둥을 찾고, 오른쪽 그림에서 앞뒤 위치를 확인하세요.'],
+['갈림길','000000 002000 014210 001000 001000 000000',[],'가로줄과 세로줄이 만나는 칸에 가장 높은 기둥을 놓아 보세요.'],
+['마주 보는 탑','000000 041100 010300 021100 000000 000000',[],'위 그림의 빈칸은 비워 두세요. 앞에서 겹쳐 보이는 두 탑을 옆에서 비교하세요.'],
+['숨은 안뜰','000000 031120 010040 020010 051110 000000',[],'가운데 네 칸은 비어 있어요. 앞과 오른쪽 그림의 가장 높은 줄이 만나는 곳을 찾아보세요.'],
+['최소 블록 도전','000000 051110 010410 021110 011130 000000',[],'바닥에 한 층씩 깔고, 같은 높이가 필요한 두 방향에 기둥 하나를 함께 쓰세요.'],
+['발자국 찾기','000000 012100 030000 021100 000000 000000',[0],'위에서 내려다보세요. 바닥에 닿는 위치마다 한 칸씩 칠하세요.'],
+['뒤에 숨은 탑','000000 021110 010020 041030 001100 000000',[1],'앞에서 보세요. 같은 세로줄에서는 가장 높은 기둥까지 칠하세요.'],
+['엇갈린 능선','000000 031110 010020 011510 002100 000000',[1,2],'오른쪽 그림의 왼쪽 끝이 모형의 앞쪽이에요.'],
+['가운데 빈 성','000000 051131 010001 020004 011210 000000',[0,2],'윗모습에서 안뜰을 비우세요. 오른쪽에서는 각 줄의 가장 높은 기둥을 보세요.'],
+['세 방향 설계도','001100 031210 010051 041011 001320 000100',[0,1,2],'위 그림의 맨 아래가 앞쪽이에요. 앞과 오른쪽에서는 한 줄마다 가장 높은 칸을 찾으세요.']
+]
+for(const [title,rows,axes,clue] of puzzles){
+const model=rows.replaceAll(' ','').split('').map(Number)
+const ids=model.flatMap((h,j)=>Array(h).fill(j))
+const task=axes.length?names.filter((_,i)=>axes.includes(i)).join('·')+'에서 본 모습을 빈 격자에 칠하세요. 다시 누르면 지워져요.':(lessons.length===14?'블록 25개로 세 그림을 모두 맞추세요.':'세 그림의 노란 칸을 모두 채우도록 블록을 쌓으세요.')
+lessons.push([title,task,axes.length?'모형과 그림이 정확히 일치해요!':(lessons.length===14?'가장 적은 블록으로 완성했어요!':'세 방향의 그림이 모두 맞아요!'),axes.length?ids:[],null,axes,clue,model])
+}
+let ink=[],checked=false
+const drawing=()=>level>=15&&level<20
+const building=()=>level>=10&&level<15
+function viewOf(a,i){
+const set=new Set()
+a.forEach((h,j)=>{for(let z=0;z<h;z++)set.add([i===2?Math.floor(j/6):j%6,i===0?5-Math.floor(j/6):5-z].join(','))})
+return set
+}
+function same(a,b){return a.size===b.size&&[...a].every(k=>b.has(k))}
+function matches(i){return same(drawing()?ink[i]:viewOf(heights,i),viewOf(data()[7],i))}
+function total(){return heights.reduce((s,n)=>s+n,0)}
+function validate(){
+if(level<10||done)return
+const missing=(drawing()?data()[5]:[0,1,2]).filter(i=>!matches(i))
+if(!missing.length){
+if(level===14&&total()!==25){by('feedback').textContent='세 그림은 맞아요. '+(total()-25)+'개를 더 줄여 보세요.';return}
+finish();return
+}
+if(drawing()){
+checked=true;plans()
+by('feedback').textContent=missing.map(i=>names[i]).join('·')+' 그림을 다시 보세요. 노랑은 더 칠하고, 빨강은 지우세요.'
+}
+}
+function toggleCell(i,key){
+if(done||!drawing()||!data()[5].includes(i))return
+const set=ink[i];if(set.has(key))set.delete(key);else set.add(key)
+checked=false;by('feedback').textContent='수정했어요. 채점을 눌러 다시 확인하세요.';plans()
+}
+function exerciseUI(){
+by('plans').querySelector('h2').textContent=building()?'목표 그림':drawing()?'그림 완성하기':'세 방향에서 본 모습'
+by('feedback').textContent=''
+by('check').hidden=!drawing()||done
+by('angles').hidden=level<10
+document.body.classList.toggle('drawMode',drawing())
+document.body.classList.toggle('buildMode',building()&&!done)
+if(level<10)return
+by('feedback').textContent=done?'정답이에요!':building()?'노랑은 채울 칸, 초록은 맞는 칸, 빨강은 넘친 칸이에요.':'연필 표시가 있는 그림을 완성하고 채점을 누르세요.'
+}
+by('check').onclick=validate
+by('angles').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
+if(i===3){by('home').click();return}
+yaw=i===2?Math.PI/2:0;pitch=i===0?Math.PI/2:(building() ? 0.22 : 0);zoom=1;hover=-1;draw()
+})
+
+const rad=Math.PI/180,isoPitch=Math.asin(1/Math.sqrt(3))
+const projTasks=[
+['좌우 균형 잡기','모형을 좌우로 끌어 양쪽 바닥선을 각각 30°로 맞추세요.','두 바닥선이 수평선과 각각 30°를 이뤄요.','좌우로 돌려 두 각도가 같아지는 곳을 찾으세요.'],
+['등각투상법','좌우와 위아래로 돌려 두 바닥선을 모두 30°로 맞추세요.','세 방향에서 한 칸의 길이가 같아요. 세 축 사이의 각은 각각 120°예요.','먼저 좌우를 45°로 맞추고 위아래를 35° 근처로 맞추세요.'],
+['사투상법','정면을 그대로 두고 위아래로 끌어 깊이 선을 45°로 기울이세요.','정면은 원래 모양이고 깊이 선만 비스듬하게 뻗어요.','깊이 선은 뒤로 뻗는 선이에요. 위로 끌면 가팔라져요.'],
+['깊이 줄이기','좌우로 끌어 깊이 한 칸의 길이를 정면 한 칸의 50%로 줄이세요.','깊이만 절반으로 그리는 방식을 캐비닛 사투상법이라고 해요.','왼쪽으로 끌면 깊이 선이 짧아져요.'],
+['모형 돌려 맞추기','목표 그림을 보고 그리는 방법을 고른 뒤 모형을 돌려 맞추세요.','등각투상에서는 세 방향의 길이를 같은 비율로 그려요.','양쪽 바닥선이 모두 기울어졌다면 등각투상이에요. 높은 탑을 비교하세요.'],
+['두 방식 구별하기','목표 그림과 같은 방법을 고르고 높은 탑과 빈칸의 위치를 맞추세요.','정면의 가로선이 수평이고 깊이 선이 45°인 사투상이에요.','정면에 정사각형이 보이면 사투상을 고르세요. 모형을 두 번 돌려 보세요.']
+]
+for(const [title,task,success,clue] of projTasks)lessons.push([title,task,success,[],null,[],clue])
+let ob=false,slant=45,depth=.5,spin=0,baseModel=[],rot=45,tilt=35
+const projection=()=>level>=20
+const compare=()=>level>=24
+function turned(a,n){
+let out=a.slice()
+for(let t=0;t<(n+4)%4;t++){let b=out.slice();out.forEach((v,j)=>b[6*(j%6)+5-Math.floor(j/6)]=v);out=b}
+return out
+}
+function setupView(){
+ob=level===22||level===23||level===24
+slant=level===22?18:45;depth=level===22||level===23?1:.5
+rot=level<=21?20:45;tilt=level===21?16:35;spin=0
+baseModel=level===20||level===22||level===23?blocks([14,14,15,15,20,20,21,21]):lessons[level===21?10:level===24?12:19][7].slice()
+heights=baseModel.slice();zoom=1
+updateProjection(false)
+}
+function updateProjection(test){
+yaw=rot*rad;pitch=tilt===35?isoPitch:tilt*rad
+if(compare()){heights=turned(baseModel,spin);plans()}
+by('readout').textContent=compare()?(ob?'사투상':'등각투상')+' · '+spin*90+'° 회전':ob?'깊이 선 '+slant+'°  ·  길이 '+Math.round(depth*100)+'%':'왼쪽 '+angleText(true)+'°   ·   오른쪽 '+angleText(false)+'°'
+for(const [id,value] of Object.entries({rot,tilt,slant,depth:Math.round(depth*100)})){
+by(id).value=value;by(id+'Val').textContent=(id==="tilt"&&value===35?"35.26":value)+(id==='depth'?'%':'°')
+}
+by('isoPick').setAttribute('aria-pressed',!ob)
+by('obPick').setAttribute('aria-pressed',ob)
+draw()
+if(compare())renderTarget()
+let pass=level<22?rot===45&&tilt===35:level===22?slant===45:level===23?depth===.5:level===24?!ob&&spin===1:ob&&spin===2
+if(test&&pass&&!done){drag=null;finish()}
+}
+function angleText(left){
+let a=Math.atan(Math.sin(pitch)*(left?Math.tan(yaw):1/Math.tan(yaw)))/rad
+return +a.toFixed(1)
+}
+function adjustView(a,b,c,d){
+if(done)return
+const clamp=(v,l,h,goal)=>Math.abs(v-goal)<=2?goal:Math.max(l,Math.min(h,Math.round(v)))
+if(level<=21)rot=clamp(a,10,80,45)
+if(level===21)tilt=clamp(b,10,70,35)
+if(level===22)slant=clamp(c,10,75,45)
+if(level===23)depth=clamp(d,20,100,50)/100
+updateProjection(true)
+}
+function turnBy(n){if(done)return;spin=(spin+n+4)%4;updateProjection(true)}
+function renderTarget(){
+if(!compare())return
+const t=by('targetCanvas')
+paint(t,t.getContext('2d'),turned(baseModel,level===24?1:2),Math.PI/4,isoPitch,level===25,45,.5,1,[],true)
+}
+function projectionUI(){
+document.body.classList.toggle('projecting',projection())
+by('projectPanel').hidden=!projection()
+by('viewTools').hidden=!projection()
+by('views').hidden=projection()
+if(!projection())return
+by('plans').querySelector('h2').textContent=compare()?'목표 그림':level<22?'등각투상법':'사투상법'
+by('feedback').textContent=compare()?'블록의 위치와 모서리 모양을 비교하세요. 좌우로 끌면 90°씩 돌아가요.':level<22?'수평선을 기준으로 왼쪽과 오른쪽 바닥선의 각도를 읽어 보세요.':'정면의 가로와 높이는 그대로 두고, 뒤로 뻗는 선을 바꿔 보세요.'
+by('angles').hidden=true
+by('targetCanvas').hidden=!compare();by('axisLesson').hidden=compare()
+by('turnTools').hidden=!compare()
+by('isoAxis').style.display=level>=22?'none':'';by('obAxis').style.display=level<22?'none':''
+by('concept').textContent=level<22?'등각투상은 가로·깊이·높이를 같은 비율로 그려요. 세 방향으로 뻗는 선을 축이라고 해요.':'사투상은 정면 모양을 유지해요. 여기서는 깊이 선을 수평선에서 45°로 그리고, 24단계에서 길이를 절반으로 줄여요.'
+for(const [k,on] of Object.entries({rot:level<=21,tilt:level===21,slant:level===22,depth:level===23}))by(k).parentElement.hidden=!on
+by('viewTools').querySelectorAll('button,input').forEach(e=>e.disabled=done)
+}
+for(const [k,min,max,label] of [['rot',10,80,'좌우'],['tilt',10,70,'위아래'],['slant',10,75,'기울기'],['depth',20,100,'깊이']]){
+by('sliders').insertAdjacentHTML('beforeend','<label>'+label+'<input type="range" id="'+k+'" min="'+min+'" max="'+max+'"><output id="'+k+'Val"></output></label>')
+by(k).oninput=()=>{let n=+by(k).value;if(k==='rot')rot=n;if(k==='tilt')tilt=n;if(k==='slant')slant=n;if(k==='depth')depth=n/100;updateProjection(true)}
+}
+by('isoPick').onclick=()=>{ob=false;updateProjection(true)}
+by('obPick').onclick=()=>{ob=true;updateProjection(true)}
+by('turnLeft').onclick=()=>turnBy(1)
+by('turnRight').onclick=()=>turnBy(-1)
+new ResizeObserver(renderTarget).observe(by('targetCanvas'))
+
+function lessonUI(){
+exerciseUI();projectionUI()
+let learning=level>=0
+document.body.classList.toggle('learning',learning)
+document.body.classList.toggle('quiz',quiz())
+by('lesson').hidden=!learning
+by('switch').textContent=learning?'자유 만들기':'단계 배우기'
+if(!learning)return
+by('lesson').classList.toggle('done',done)
+by('title').textContent=(level+1)+'단계 · '+data()[0]
+by('task').textContent=data()[done?2:1]
+if(done&&level===25&&completed.length===26)by('task').textContent='26단계를 모두 마쳤어요! 자유 만들기에서 나만의 모형을 만들어 보세요.'
+by('steps').innerHTML=''
+for(let i=0;i<lessons.length;i++){
+let b=document.createElement('button')
+b.className=i===level?'current':completed.includes(i)?'passed':''
+b.title=(i+1)+'단계 '+lessons[i][0];b.textContent=i+1
+b.onclick=()=>begin(i);by('steps').append(b)
+}
+by('answers').innerHTML=''
+if(quiz()&&!done)for(let i=1;i<=3;i++){
+let b=document.createElement('button');b.textContent=i+'칸'
+b.onclick=()=>{if(i===data()[5])finish();else{by('task').textContent=data()[1]+' '+data()[6];b.disabled=true}}
+by('answers').append(b)
+}
+by('next').style.display=done||level>=9?'flex':'none'
+by('next').textContent=done?(level===25?'자유 만들기':'다음 단계 →'):(hint?'힌트 끄기':'힌트')
+by('next').onclick=()=>{if(!done){hint=!hint;lessonUI();if(level>=10&&hint)by('task').textContent=data()[1]+' '+data()[6];draw()}else if(level===25)leave();else begin(level+1)}
+by('again').onclick=()=>begin(level)
+}
+function begin(i){
+ink=[new Set(),new Set(),new Set()];checked=false;level=i;done=false;hint=false;drag=null
+by('toast').hidden=true
+heights=blocks(data()[3]);past=[];future=[]
+hidden.fill(false);if(quiz())hidden[level-5]=true
+lessonUI();by('home').click();selectMode(level===4||drawing()||projection()?'rotate':'add');refresh();remember()
+}
+function finish(){
+done=true;by('toast').hidden=true;hidden.fill(false)
+if(!completed.includes(level))completed.push(level)
+lessonUI();refresh();remember()
+}
+function leave(){
+by('toast').hidden=true
+level=-1;done=false;hidden.fill(false);drag=null
+heights=freeState;past=[];future=[];lessonUI();by('home').click();selectMode('add');refresh();remember()
+}
+by('switch').onclick=()=>{if(level>=0)leave();else{freeState=heights;begin(0)}}
+function editLesson(j){
+if(done||quiz()||level===4||drawing())return
+if(building()){
+if(mode==='remove'&&!heights[j])return
+if(mode==='add'&&heights[j]>=6)return toast('6층까지 쌓을 수 있어요.')
+let a=heights.slice();a[j]+=mode==='remove'?-1:1
+change(a);return
+}
+if(level===3&&mode!=='remove')return toast('먼저 아래의 지우기를 눌러 보세요.')
+if(level!==3&&mode!=='add')return toast('아래에서 쌓기를 골라 보세요.')
+if(level!==9&&needed()!==j)return toast(level===3?'높은 기둥을 눌러 보세요.':'노란색 + 표시를 찾아보세요.')
+if(level===9&&heights[j]>=target()[j])return toast('다른 칸에 쌓아 보세요. 힌트도 있어요.')
+let a=heights.slice();a[j]+=level===3?-1:1
+heights=a
+if(a.every((n,i)=>n===target()[i]))finish()
+else refresh()
+}
+function startLessons(){
+freeState=heights
+try{let state=JSON.parse(localStorage.getItem('cubeLab.lesson1'))
+if(state&&Array.isArray(state.completed)&&Number.isInteger(state.level)&&state.level>=-1&&state.level<lessons.length){
+level=state.level;completed=state.completed
+}}catch{}
+if(level===-1)leave();else begin(level)
+}
+
+new ResizeObserver(draw).observe(canvas)
+startLessons()
+function jumpToLesson(){
+const n=Number(location.hash.slice(1))
+if(Number.isInteger(n)&&n>=1&&n<=lessons.length)begin(n-1)
+}
+window.addEventListener('hashchange',jumpToLesson)
+jumpToLesson()
+</script></html>
