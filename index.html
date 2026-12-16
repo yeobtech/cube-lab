@@ -940,6 +940,11 @@ const budget=()=>stage()===35?12000:10000
 const diff3=(a,b)=>a.map((p,i)=>[...new Set([...p,...b[i]])].filter(j=>p.includes(j)!==b[i].includes(j)))
 
 const C=by('model50'),tau=Math.PI*2
+// A touch already edits on pointerup. Safari can otherwise click a button
+// that moves underneath the finger when the success message appears.
+for(const surface of [canvas,C]){
+ surface.addEventListener('touchend',e=>{if(e.cancelable)e.preventDefault()},{passive:false})
+}
 let surfaces=[],grab=null,focus50=-1
 function picture(c,v,opt={},mark=[],tone='#ffac58'){
  const live=c===C,w=live?c.clientWidth:c.width,h=live?c.clientHeight:c.height
@@ -1069,7 +1074,7 @@ function abc50(n){
    let r=markup('<div class="line"></div>')
    for(let z of [1,2,3])addBtn(r,(S.parts.includes(z)?'✓ ':'')+z+'층',()=>edit(()=>{S.layer=z;if(!S.parts.includes(z))S.parts.push(z)}),S.layer===z)
    addBtn(r,'전체',()=>edit(()=>S.layer=0))
-   markup('<div class="trio">'+layers(v).slice(0,3).map((l,i)=>'<figure>'+(i+1)+'층'+(S.parts.includes(i)?svgGrid(new Set(project3(v.filter(j=>xyz(j)[2]===i))[0].map(j=>j%6+','+Math.floor(j/6))))+l+'개':' · ?')+'</figure>').join('')+'</div>')
+   markup('<div class="trio">'+layers(v).slice(0,3).map((l,i)=>'<figure>'+(i+1)+'층'+(S.parts.includes(i+1)?svgGrid(new Set(project3(v.filter(j=>xyz(j)[2]===i))[0].map(j=>j%6+','+Math.floor(j/6))))+l+'개':' · ?')+'</figure>').join('')+'</div>')
   }else if(S.rotated)markup(trio(p))
   if(n===27?S.rotated:S.parts.length===3){
    if(after){note(n===28?layers(v).slice(0,3).join(' + ')+' = '+m+'개':'6 − 4 = 2개');return}
@@ -1132,7 +1137,7 @@ function renderLab(){
  if(onProject()&&n>46&&!S.passed[n-1]){let k=46;while(S.passed[k]&&k<n)k++;addBtn('buttons50',k+'단계부터 이어서 하기',()=>go(k-1))}
  by('next50').hidden=!d;by('next50').textContent=n===50?'학습 성과':'다음 단계 →'
  by('model').hidden=n===40&&S.step!==2
- by('call50').textContent=[46,47].includes(n)&&!S.v.length?'48단계에서 만들 공간이에요':lock50()?'먼저 예상해요':in3()&&S.layer?S.layer+'층'+(S.cut?'까지':'만'):'끌어서 돌리기'
+ by('call50').textContent=[46,47].includes(n)&&!S.v.length?'48단계에서 만들 공간이에요':lock50()?'먼저 예상해요':(in3()||n===28)&&S.layer?S.layer+'층'+(S.cut?'까지':'만'):'끌어서 돌리기'
  by('work').classList.toggle('formStep',[46,47,50].includes(n))
  labControls(n)
  if(n>=27&&n<=40)abc50(n);else productUI(n)

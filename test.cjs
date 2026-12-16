@@ -1,20 +1,53 @@
 // npm install playwright, then npx playwright install chromium and node test.cjs
-(async()=>{const B=await require('playwright').chromium.launch(process.env.EDGE_PATH?{executablePath:process.env.EDGE_PATH}:{}),local=require('node:url').pathToFileURL(require('node:path').join(__dirname,'index.html')).href,evidence=require('node:fs').mkdtempSync(require('node:path').join(require('node:os').tmpdir(),'cube-check-'))+'/',out=console.log,errs=[],mk=async(w=1280,h=800,touch=false)=>{let p=await B.newPage({viewport:{width:w,height:h},hasTouch:touch});p.on('pageerror',e=>errs.push(e.message));await p.goto(local);return p},click=async(p,s)=>p.locator(s).click({timeout:1800}),tapText=async(p,t)=>p.getByText(t,{exact:true}).click({timeout:1700}),status=async p=>p.evaluate(()=>[level+1,S.done,count(),S.msg]),gotoN=async(p,n)=>{await p.goto(local+'#'+n);await p.waitForFunction(n=>document.querySelector('#title').textContent.includes(n+'단계'),n,{timeout:1600})},answers=[[0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,3,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,3,2,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,2,0,0,0,0,1,4,2,1,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,4,1,1,0,0,0,1,0,3,0,0,0,2,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,3,1,1,2,0,0,1,0,0,4,0,0,2,0,0,1,0,0,5,1,1,1,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,5,1,1,1,0,0,1,0,4,1,0,0,2,1,1,1,0,0,1,1,1,3,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,1,2,1,0,0,0,3,0,0,0,0,0,2,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,2,1,1,1,0,0,1,0,0,2,0,0,4,1,0,3,0,0,0,1,1,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,3,1,1,1,0,0,1,0,0,2,0,0,1,1,5,1,0,0,0,2,1,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,5,1,1,3,1,0,1,0,0,0,1,0,2,0,0,0,4,0,1,1,2,1,0,0,0,0,0,0,0],[0,0,1,1,0,0,0,3,1,2,1,0,0,1,0,0,5,1,0,4,1,0,1,1,0,0,1,3,2,0,0,0,0,1,0,0]];
+(async()=>{const B=await (process.env.IPHONE==="webkit"?require("playwright").webkit:require("playwright").chromium).launch(process.env.EDGE_PATH?{executablePath:process.env.EDGE_PATH}:{}),local=require('node:url').pathToFileURL(require('node:path').join(__dirname,'index.html')).href,evidence=require('node:fs').mkdtempSync(require('node:path').join(require('node:os').tmpdir(),'cube-check-'))+'/',out=console.log,errs=[],mk=async(w=1280,h=800,touch=false)=>{let p=await B.newPage({viewport:{width:w,height:h},hasTouch:touch});p.on('pageerror',e=>errs.push(e.message));await p.goto(local);return p},click=async(p,s)=>tapControl(p.locator(s),{timeout:4000}),tapText=async(p,t)=>p.getByText(t,{exact:true}).click({timeout:1700}),status=async p=>p.evaluate(()=>[level+1,S.done,count(),S.msg]),gotoN=async(p,n)=>{await p.goto(local+'#'+n);await p.waitForFunction(n=>document.querySelector('#title').textContent.includes(n+'단계'),n,{timeout:1600})},answers=[[0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,0,0,0,0,0,3,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,3,2,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0,2,0,0,0,0,1,4,2,1,0,0,0,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,4,1,1,0,0,0,1,0,3,0,0,0,2,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,3,1,1,2,0,0,1,0,0,4,0,0,2,0,0,1,0,0,5,1,1,1,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,5,1,1,1,0,0,1,0,4,1,0,0,2,1,1,1,0,0,1,1,1,3,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,1,2,1,0,0,0,3,0,0,0,0,0,2,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,2,1,1,1,0,0,1,0,0,2,0,0,4,1,0,3,0,0,0,1,1,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,3,1,1,1,0,0,1,0,0,2,0,0,1,1,5,1,0,0,0,2,1,0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,5,1,1,3,1,0,1,0,0,0,1,0,2,0,0,0,4,0,1,1,2,1,0,0,0,0,0,0,0],[0,0,1,1,0,0,0,3,1,2,1,0,0,1,0,0,5,1,0,4,1,0,1,1,0,0,1,3,2,0,0,0,0,1,0,0]];
 const check=(x,msg)=>{if(!x)throw Error(msg)};
+
+// IPHONE=1 runs all lessons with touch. IPHONE=webkit uses WebKit taps
+// and mouse drags because Playwright WebKit exposes only single taps.
+const mobile=!!process.env.IPHONE
+const tapControl=(el,options)=>mobile?el.tap(options):el.click(options)
+const prepare=async(p,selector)=>{
+ if(mobile)await p.locator(selector).scrollIntoViewIfNeeded()
+}
+const swipe=async(p,selector,dx,dy)=>{
+ await prepare(p,selector)
+ const b=await p.locator(selector).boundingBox(),x=b.x+(b.width-dx)/2,y=b.y+b.height/2
+ if(mobile&&process.env.IPHONE!=='webkit'){
+  const session=await p.context().newCDPSession(p)
+  try{
+   for(let i=0;i<=6;i++){await p.waitForTimeout(45);await session.send('Input.dispatchTouchEvent',{type:i===0?'touchStart':'touchMove',touchPoints:[{x:x+dx*i/6,y:y+dy*i/6}]})}
+   await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
+  }finally{await session.detach();await p.waitForFunction(()=>!drag&&!grab);await p.waitForTimeout(800)}
+ }else{
+  await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x+dx,y+dy,{steps:4});await p.mouse.up()
+ }
+}
+async function checkLayers(p,btn){
+ const seen=new Set()
+ for(let z of [1,3,2]){
+  await btn(p,z+'층')
+  seen.add(z)
+  let actual=await p.locator('#sideBody figure').evaluateAll(figs=>figs.map(f=>[f.textContent,f.querySelectorAll('rect:not([fill="#fafcfc"])').length]))
+  let desired=[8,4,2].map((n,i)=>seen.has(i+1)?[(i+1)+'층'+n+'개',n]:[(i+1)+'층 · ?',0])
+  check(JSON.stringify(actual)===JSON.stringify(desired),'28층 그림 '+JSON.stringify(actual))
+  check(await p.evaluate(z=>S.layer===z&&surfaces.filter(o=>o.side===36).length===[8,4,2][z-1],z),'28 모형 '+z)
+ }
+}
+
 const at=async(p,j,t=false)=>{
-let xy=await p.evaluate(j=>{
-let b=canvas.getBoundingClientRect()
+await prepare(p,"#space canvas");let xy=await p.evaluate(j=>{
+let b=canvas.getBoundingClientRect();if(S.view===0){let d=Math.min((canvas.clientWidth-50)/8.5,(canvas.clientHeight-48)/6);return [b.x+b.width/2+(j%6-2.5)*d,b.y+b.height/2+(2.5-Math.floor(j/6))*d]}
 ctx.save();ctx.resetTransform()
 for(let y=8;y<b.height-5;y+=4)for(let x=8;x<b.width-6;x+=4){
 let h=hits.findLast(a=>ctx.isPointInPath(a[0],x,y))
 if(h?.[1]===j&&[[6,0],[-6,0],[0,6],[0,-6]].every(([dx,dy])=>hits.findLast(a=>ctx.isPointInPath(a[0],x+dx,y+dy))?.[1]===j)){ctx.restore();return [x+b.x,y+b.y]}
 }ctx.restore()
-},j);check(xy,'no hit '+j);if(t)await p.touchscreen.tap(...xy);else await p.mouse.click(...xy)
+},j);check(xy,'no hit '+j);let before=await p.evaluate(()=>S.a);if(t||mobile)await p.touchscreen.tap(...xy);else await p.mouse.click(...xy);if(await p.evaluate(()=>level>=8&&level<=14)){let a=await p.evaluate(()=>S.a);check(a[j]===before[j]+1,"tap "+j+" "+JSON.stringify([await status(p),a,xy,await p.evaluate(([x,y])=>document.elementFromPoint(x,y)?.outerHTML.slice(0,100),xy)]))}
 };
-const dragLab=async(p,x,y)=>{let b=await p.locator('#space canvas').boundingBox(),l=b.x+b.width/2,t=b.y+b.height/2;await p.mouse.move(l,t);await p.mouse.down();await p.mouse.move(l+x,t+y,{steps:4});await p.mouse.up()};
+const dragLab=(p,x,y)=>swipe(p,"#space canvas",x,y)
 const topView=async p=>{await click(p,'#angles button:first-child');await p.waitForFunction(()=>S.view===0,null,{timeout:1600})};
 const testAll=async p=>{
-p.setDefaultTimeout(2000)
+p.setDefaultTimeout(4000)
 let log=[]
 for(let n=1;n<=26;n++){
 if(n>1)await click(p,'#next')
@@ -39,15 +72,15 @@ for(let k of coords)await click(p,'#grid'+a+' [data-cell="'+k+'"]')
 await click(p,'#check')
 }
 if(n===21)await dragLab(p,78,0)
-if(n===22){for(let k of ['rot','tilt'])await p.locator('#'+k).fill('30');out([await p.innerText('#advice'),await status(p)]);await dragLab(p,47,16)}
+if(n===22){for(let k of ['rot','tilt']){if(mobile)await p.locator('#'+k).tap();await p.locator('#'+k).fill('30')};out([await p.innerText('#advice'),await status(p)]);await dragLab(p,47,16)}
 if(n===23)await dragLab(p,0,-77)
 if(n===24)await dragLab(p,-143,0)
 if(n===25){await click(p,'#isoPick');await click(p,'#turnLeft')}
 if(n===26){await click(p,'#obPick');await click(p,'#turnRight');await click(p,'#turnRight')}
 check((await status(p))[1],'failed '+n)
-await click(p,'#undo');check(!(await status(p))[1],'undo '+n)
+await click(p,'#undo');await p.waitForFunction(()=>!S.done);check(!(await status(p))[1],'undo '+n)
 await click(p,'#redo');check((await status(p))[1],'redo '+n)
-log.push(n)
+log.push(n);if(mobile)out(n)
 }
 await click(p,'#next');out([log.length,await p.innerText('#title50'),errs])
 };
@@ -67,7 +100,7 @@ await jump(16);await click(p,'#check');await click(p,'#check');check(await p.eva
 for(let i=0;i<3;i++){await click(p,'#grid0 [data-cell="'+i+',0"]');await click(p,'#check');out(await p.innerText('#feedback'));await click(p,'#check');check(await p.evaluate(()=>S.tries)===i+1,'repeated')}
 await click(p,'#solution');out(await p.innerText('#heading'));await click(p,'#close');await p.reload();out([await p.locator('#grid0 text').count(),errs])
 };
-const sizes=async()=>{for(let [w,h] of [[1280,720],[1024,768],[768,1024],[390,844],[320,640]]){let p=await mk(w,h,true);let issues=[];for(let n of [1,2,4,9,11,15,16,20,22,26]){await gotoN(p,n);let info=await p.evaluate(()=>[document.body.scrollWidth,document.querySelector('#scene').scrollHeight-document.querySelector('#scene').clientHeight,document.querySelector('#plans').scrollHeight-document.querySelector('#plans').clientHeight,canvas.clientHeight]);if(info[0]>w||info[1]>2||info[2]>2||info[3]<170)issues.push([n,...info])}out([w,issues]);await p.close()}};;let whole=await mk(1366,768);const pageQA=await mk(390,844,true);out(await (async(p)=>{
+const sizes=async()=>{for(let [w,h] of [[1280,720],[1024,768],[768,1024],[390,844],[320,640]]){let p=await mk(w,h,true);let issues=[];for(let n of [1,2,4,9,11,15,16,20,22,26]){await gotoN(p,n);let info=await p.evaluate(()=>[document.body.scrollWidth,document.querySelector('#scene').scrollHeight-document.querySelector('#scene').clientHeight,document.querySelector('#plans').scrollHeight-document.querySelector('#plans').clientHeight,canvas.clientHeight]);if(info[0]>w||info[1]>2||info[2]>2||info[3]<170)issues.push([n,...info])}out([w,issues]);await p.close()}};;let whole=mobile?await B.newPage({...require("playwright").devices[process.env.DEVICE||"iPhone 13"]}):await mk(1366,768);if(mobile){whole.on("pageerror",e=>errs.push(e.message));await whole.goto(local)}if(!mobile){const pageQA=await mk(390,844,true);out(await (async(p)=>{
  let a=(v,msg)=>{if(!v)throw Error(msg)}
  const nav=async n=>{await p.goto(p.url().split('#')[0]+'#'+n);await p.waitForFunction(n=>level===n-1,n)}
  await p.evaluate(()=>{localStorage.clear();localStorage.setItem('cubeLab.lesson1',JSON.stringify({level:8,completed:[0,1,2,7]}));localStorage.setItem('cubeLab.v1',JSON.stringify(Array(36).fill(1)))})
@@ -163,8 +196,8 @@ return issues
  await step(41);await top();await tap(14);await tap(14)
  await p.close()
 }
-const iphone=await B.newPage({...require('playwright').devices['iPhone 13']});await iphone.goto(local+'#29');await testTouch(iphone);await testAll(whole);await extraTest(await mk());{const ok=(v,s)=>{if(!v)throw Error(s)},read=p=>p.evaluate(()=>[stage(),finished(),S.v.length,S.msg]),click=(p,s)=>p.locator(s).click(),btn=(p,t)=>p.getByRole('button',{name:t,exact:true}).filter({visible:true}).first().click(),grade=p=>click(p,'#grade50'),step=async(p,n)=>{await p.goto(p.url().split('#')[0]+'#'+n);await p.waitForFunction(n=>level+1===n,n)},move=async(p,dx)=>{let b=await p.locator('#model50').boundingBox();await p.mouse.move(b.x+120,b.y+110);await p.mouse.down();await p.mouse.move(b.x+120+dx,b.y+110,{steps:3});await p.mouse.up()},cell=async(p,k,side=false,touch=false)=>{
-let xy=await p.evaluate(([k,side])=>{redraw();let b=C.getBoundingClientRect(),o=surfaces.findLast(a=>a.j%36===k%36&&(side===false||a.side===side&&a.j===k));if(!o)return null;return [o.center[0]+b.x,o.center[1]+b.y]},[k,side]);ok(xy,'cell '+k);if(touch)await p.touchscreen.tap(...xy);else await p.mouse.click(...xy)
+const iphone=await B.newPage({...require('playwright').devices['iPhone 13']});await iphone.goto(local+'#29');await testTouch(iphone);}await testAll(whole);if(!mobile)await extraTest(await mk());{const ok=(v,s)=>{if(!v)throw Error(s)},read=p=>p.evaluate(()=>[stage(),finished(),S.v.length,S.msg]),click=(p,s)=>tapControl(p.locator(s)),btn=(p,t)=>tapControl(p.getByRole('button',{name:t,exact:true}).filter({visible:true}).first()),grade=p=>click(p,'#grade50'),step=async(p,n)=>{await p.goto(p.url().split('#')[0]+'#'+n);await p.waitForFunction(n=>level+1===n,n)},move=(p,dx)=>swipe(p,"#model50",dx,0),cell=async(p,k,side=false,touch=false)=>{
+await prepare(p,"#model50");let xy=await p.evaluate(([k,side])=>{redraw();let b=C.getBoundingClientRect(),o=surfaces.findLast(a=>a.j%36===k%36&&(side===false||a.side===side&&a.j===k));if(!o)return null;return [o.center[0]+b.x,o.center[1]+b.y]},[k,side]);ok(xy,'cell '+k);if(touch||mobile)await p.touchscreen.tap(...xy);else await p.mouse.click(...xy)
 },heightBuild=async(p,model)=>{
 await click(p,'#cam50 button:first-child')
 let cur=await p.evaluate(()=>heightsOf(S.v))
@@ -172,12 +205,12 @@ for(let sign of [-1,1]){let ids=cur.flatMap((v,j)=>Array(Math.max(0,(model[j]-v)
 if(ids.length){await btn(p,sign===1?'＋ 쌓기':'− 지우기');for(let j of ids)await cell(p,j)}}
 },test27=async(p,output)=>{
 for(let n=27;n<=40;n++){
- if(n>27)await click(p,'#next50')
+ if(mobile)out(n);if(n>27)await click(p,'#next50')
  ok((await read(p))[0]===n,'next '+n)
  if(n<29){
  await move(p,90);ok(await p.evaluate(()=>!S.rotated),'lock')
  await btn(p,n===27?'1개':'12개');await grade(p)
- if(n===27)await move(p,120);else for(let z=1;z<=3;z++)await btn(p,z+'층')
+ if(n===27)await move(p,120);else await checkLayers(p,btn)
  await btn(p,n===27?'2개':'14개')
  }else if(n<=35){
  let t=await p.evaluate(n=>tasks[n],n)
@@ -204,7 +237,7 @@ for(let n=27;n<=40;n++){
  await p.selectOption('#layer50','0')
 },test41=async(p,output)=>{
 for(let n=41;n<=45;n++){
- if(n>41)await click(p,'#next50')
+ if(mobile)out(n);if(n>41)await click(p,'#next50')
  let v=await p.evaluate(n=>exemplars[n-41],n)
  await layerFill(p,v)
  if(n===44){
@@ -215,7 +248,7 @@ for(let n=41;n<=45;n++){
  if(output)await p.screenshot({path:output+n+'.png',fullPage:true})
 }
 };const test46=async(p,output)=>{
- const fill=async(k,t)=>{await p.fill('#f_'+k,t);await p.locator('#f_'+k).press('Tab')}
+ const fill=async(k,t)=>{if(mobile)await p.locator('#f_'+k).tap();await p.fill('#f_'+k,t);await p.locator('#f_'+k).press('Tab')}
  await fill('name','두 칸 미니 정리함');await grade(p);await click(p,'#next50')
  await fill('money','400');await grade(p);ok(!(await read(p))[1],'money')
  await fill('money','20000');await grade(p);await click(p,'#next50')
