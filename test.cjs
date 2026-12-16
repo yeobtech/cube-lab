@@ -136,7 +136,34 @@ for(let [width,height] of [[1366,768],[1024,768],[768,1024],[390,844],[320,640]]
  }
 }
 return issues
-})(pageQA);check(!overflows.length,JSON.stringify(overflows));await testAll(whole);await extraTest(await mk());{const ok=(v,s)=>{if(!v)throw Error(s)},read=p=>p.evaluate(()=>[stage(),finished(),S.v.length,S.msg]),click=(p,s)=>p.locator(s).click(),btn=(p,t)=>p.getByRole('button',{name:t,exact:true}).filter({visible:true}).first().click(),grade=p=>click(p,'#grade50'),step=async(p,n)=>{await p.goto(p.url().split('#')[0]+'#'+n);await p.waitForFunction(n=>level+1===n,n)},move=async(p,dx)=>{let b=await p.locator('#model50').boundingBox();await p.mouse.move(b.x+120,b.y+110);await p.mouse.down();await p.mouse.move(b.x+120+dx,b.y+110,{steps:3});await p.mouse.up()},cell=async(p,k,side=false,touch=false)=>{
+})(pageQA);check(!overflows.length,JSON.stringify(overflows));async function testTouch(p){
+ p.setDefaultTimeout(3500)
+ const step=async n=>{await p.goto(p.url().split('#')[0]+'#'+n);await p.waitForFunction(n=>level+1===n,n)}
+ const tap=async k=>{
+  await p.locator('#model50').scrollIntoViewIfNeeded()
+  let [x,y,a]=await p.evaluate(k=>{
+   let b=C.getBoundingClientRect(),o=[...surfaces].reverse().find(o=>o.j%36===k)
+   return [b.left+o.center[0],b.top+o.center[1],heightsOf(S.v)]
+  },k)
+  await p.touchscreen.tap(x,y)
+  a[k]++
+  let b=await p.evaluate(()=>heightsOf(S.v))
+  if(JSON.stringify(a)!==JSON.stringify(b))throw Error('tap '+k+' changed '+b.map((h,i)=>h!==a[i]?i:null).filter(i=>i!==null))
+ }
+ const top=()=>p.locator('#cam50 button').first().tap(),grade=()=>p.locator('#grade50').tap()
+ await step(29);await tap(8);await grade();await p.waitForFunction(()=>finished())
+ await step(30);await top()
+ for(let k of [0,5,30,35,21]){await tap(k);await p.locator('#u50').tap()}
+ for(let key of ['min','max']){
+  let a=await p.evaluate(key=>tasks[30][key],key)
+  for(let k=0;k<36;k++)for(let i=0;i<a[k];i++)await tap(k)
+  await grade()
+ }
+ await p.waitForFunction(()=>finished())
+ await step(41);await top();await tap(14);await tap(14)
+ await p.close()
+}
+const iphone=await B.newPage({...require('playwright').devices['iPhone 13']});await iphone.goto(local+'#29');await testTouch(iphone);await testAll(whole);await extraTest(await mk());{const ok=(v,s)=>{if(!v)throw Error(s)},read=p=>p.evaluate(()=>[stage(),finished(),S.v.length,S.msg]),click=(p,s)=>p.locator(s).click(),btn=(p,t)=>p.getByRole('button',{name:t,exact:true}).filter({visible:true}).first().click(),grade=p=>click(p,'#grade50'),step=async(p,n)=>{await p.goto(p.url().split('#')[0]+'#'+n);await p.waitForFunction(n=>level+1===n,n)},move=async(p,dx)=>{let b=await p.locator('#model50').boundingBox();await p.mouse.move(b.x+120,b.y+110);await p.mouse.down();await p.mouse.move(b.x+120+dx,b.y+110,{steps:3});await p.mouse.up()},cell=async(p,k,side=false,touch=false)=>{
 let xy=await p.evaluate(([k,side])=>{redraw();let b=C.getBoundingClientRect(),o=surfaces.findLast(a=>a.j%36===k%36&&(side===false||a.side===side&&a.j===k));if(!o)return null;return [o.center[0]+b.x,o.center[1]+b.y]},[k,side]);ok(xy,'cell '+k);if(touch)await p.touchscreen.tap(...xy);else await p.mouse.click(...xy)
 },heightBuild=async(p,model)=>{
 await click(p,'#cam50 button:first-child')

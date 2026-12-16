@@ -993,7 +993,18 @@ new ResizeObserver(redraw).observe(C)
 function pick50(e){
  if(C.width!==Math.round(C.clientWidth*Math.min(2,devicePixelRatio))||C.height!==Math.round(C.clientHeight*Math.min(2,devicePixelRatio)))redraw()
  let box=C.getBoundingClientRect(),g=C.getContext('2d')
- return surfaces.findLast(o=>g.isPointInPath(o.path,e.clientX-box.left,e.clientY-box.top))
+ if(!box.width||!box.height)return
+ // Paths use layout pixels. Remove the high-DPI drawing transform for hit testing.
+ const x=(e.clientX-box.left)*C.clientWidth/box.width
+ const y=(e.clientY-box.top)*C.clientHeight/box.height
+ g.save()
+ try{
+  g.resetTransform()
+  for(let i=surfaces.length-1;i>=0;i--){
+   const o=surfaces[i]
+   if(g.isPointInPath(o.path,x,y))return o
+  }
+ }finally{g.restore()}
 }
 function actCell(o){
  if(!o)return say('바닥 칸이나 블록을 눌러요.')
@@ -1026,7 +1037,7 @@ C.onpointerup=e=>{
  let b=grab;grab=null
  edit(()=>{if(!b.moved)actCell(b.o);else if(Math.abs(b.prev.yaw-S.yaw)>.22)S.rotated=true},b.prev)
 }
-C.onpointercancel=()=>{if(grab){put(grab.prev);grab=null;redraw()}}
+C.onpointercancel=C.onlostpointercapture=e=>{if(grab&&e.pointerId===grab.id){put(grab.prev);grab=null;redraw()}}
 C.onpointerleave=()=>{focus50=-1;redraw()}
 
 const esc=text=>String(text??'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]))
